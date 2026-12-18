@@ -1,3 +1,4 @@
+from contextlib import asynccontextmanager
 from pathlib import Path
 import sys
 
@@ -8,8 +9,10 @@ if str(REPO_ROOT) not in sys.path:
 
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
+from sqlalchemy import inspect
 
 from app.core.config import get_settings
+from app.core.database import Base, engine
 from app.api.routes import (
     admissions,
     analytics,
@@ -25,8 +28,24 @@ from app.api.routes import (
 
 settings = get_settings()
 
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    # Ensure schema exists and demo seed data is initialized on fresh deployments
+    try:
+        inspector = inspect(engine)
+        if not inspector.has_table("users"):
+            Base.metadata.create_all(bind=engine)
+            from database.seed.seed_data import seed_database
+
+            seed_database()
+    except Exception:
+        pass
+    yield
+
+
 app = FastAPI(
-    title="BedFlow AI – Intelligent Patient Bed Turnover Prediction System",
+    title="BedFlow AI - Intelligent Patient Bed Turnover Prediction System",
     version="1.0.0",
     description=(
         "Hospital operations, bed turnover prediction, availability forecasting, "
@@ -34,6 +53,7 @@ app = FastAPI(
     ),
     docs_url="/api/docs",
     openapi_url="/api/openapi.json",
+    lifespan=lifespan,
 )
 
 app.add_middleware(

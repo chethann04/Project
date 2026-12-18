@@ -14,8 +14,20 @@ export default defineConfig({
     port: 5173,
     proxy: {
       '/api': {
-        target: 'http://localhost:8000',
+        target: 'http://127.0.0.1:8000',
         changeOrigin: true,
+        configure: (proxy) => {
+          proxy.on('error', (_err, _req, res) => {
+            if ('writeHead' in res && !res.headersSent) {
+              res.writeHead(503, { 'Content-Type': 'application/json' })
+              res.end(
+                JSON.stringify({
+                  detail: 'Backend API server is not running on port 8000. Start it with backend/.venv/Scripts/uvicorn.exe app.main:app --port 8000.',
+                })
+              )
+            }
+          })
+        },
       },
     },
   },
