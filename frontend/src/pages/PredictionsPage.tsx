@@ -310,7 +310,7 @@ export function PredictionsPage() {
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
                         <Line type="monotone" dataKey="expected_available_beds" name="Available Beds" stroke="#16A34A" strokeWidth={2.5} />
-                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#18181B" strokeWidth={2.5} />
+                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#007AFF" strokeWidth={2.5} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -326,8 +326,8 @@ export function PredictionsPage() {
                         <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#18181B" radius={[6, 6, 0, 0]} />
-                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#A1A1AA" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#0D9488" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#F59E0B" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -363,10 +363,10 @@ export function PredictionsPage() {
                           <Badge
                             className={
                               d.shortage_risk === 'High'
-                                ? 'border-[#111111] bg-[#111111] text-white'
+                                ? 'border-[#FECACA] bg-[#FEF2F2] text-[#B91C1C]'
                                 : d.shortage_risk === 'Moderate'
-                                  ? 'border-[#E4E4E7] bg-[#F4F4F5] text-[#27272A]'
-                                  : 'border-[#D1FAE5] bg-[#F4FBF7] text-[#14532D]'
+                                  ? 'border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]'
+                                  : 'border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]'
                             }
                           >
                             {d.shortage_risk}
@@ -510,10 +510,10 @@ export function PredictionsPage() {
                   >
                     <div>
                       <div className="flex items-center gap-2 font-semibold">
-                        <BrainCircuit className="h-4 w-4 text-[#111111]" />
+                        <BrainCircuit className="h-4 w-4 text-[#0D9488]" />
                         {m.version_tag}
                         {m.is_active && (
-                          <Badge className="border-[#111111] bg-[#111111] text-white">Active</Badge>
+                          <Badge className="border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]">Active</Badge>
                         )}
                       </div>
                       <div className="mt-1 text-[#71717A]">

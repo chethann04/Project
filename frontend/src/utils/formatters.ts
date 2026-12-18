@@ -42,9 +42,9 @@ export function getBedStatusStyle(status: string): {
       }
     case 'Occupied':
       return {
-        badge: 'bg-[#111111] text-white border-[#111111]',
-        cardAccent: 'ring-1 ring-black/[0.08]',
-        dot: 'bg-white',
+        badge: 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#007AFF]',
       }
     case 'Discharge Pending':
       return {
@@ -83,12 +83,12 @@ export function getBedStatusStyle(status: string): {
 export function getPriorityBadge(priority: string): string {
   switch (priority) {
     case 'Emergency':
-      return 'bg-[#111111] text-white border-[#111111]'
+      return 'bg-[#FEF2F2] text-[#B91C1C] border-[#FECACA]'
     case 'Urgent':
-      return 'bg-[#27272A] text-white border-[#27272A]'
+      return 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]'
     case 'Standard':
-      return 'bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]'
+      return 'bg-[#EFF6FF] text-[#1D4ED8] border-[#BFDBFE]'
     default:
-      return 'bg-white text-[#52525B] border-[#E4E4E7]'
+      return 'bg-[#F4F4F5] text-[#52525B] border-[#E4E4E7]'
   }
 }

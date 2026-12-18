@@ -212,7 +212,7 @@ export function BedsPage() {
             const s = getBedStatusStyle(st)
             return (
               <span key={st} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#71717A]">
-                <span className={`h-2 w-2 rounded-full ${st === 'Occupied' ? 'bg-[#111111]' : s.dot}`} />
+                <span className={`h-2 w-2 rounded-full ${s.dot}`} />
                 {st}
               </span>
             )

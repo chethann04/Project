@@ -35,8 +35,8 @@ export function Button({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const variants = {
-    primary: 'bg-[#111111] text-white shadow-[0_2px_8px_rgba(0,0,0,0.14)] hover:bg-[#27272A] disabled:bg-[#111111]/35',
-    secondary: 'bg-[#3F3F46] text-white shadow-[0_2px_8px_rgba(0,0,0,0.1)] hover:bg-[#27272A] disabled:bg-[#3F3F46]/35',
+    primary: 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.22)] hover:bg-[#0066D6] disabled:bg-[#007AFF]/40',
+    secondary: 'bg-[#0D9488] text-white shadow-[0_2px_8px_rgba(13,148,136,0.2)] hover:bg-[#0F766E] disabled:bg-[#0D9488]/40',
     outline: 'border border-black/[0.1] bg-white text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#F4F4F5]',
     danger: 'bg-[#DC2626] text-white shadow-[0_2px_8px_rgba(220,38,38,0.16)] hover:bg-[#B91C1C] disabled:bg-[#DC2626]/35',
     ghost: 'text-[#52525B] hover:bg-black/[0.05]',
@@ -85,7 +85,7 @@ export function KpiCard({
   value,
   subtitle,
   icon,
-  accentClass = 'text-[#111111] bg-[#F4F4F5]',
+  accentClass = 'text-[#007AFF] bg-[#EFF6FF]',
   delayMs = 0,
 }: {
   title: string

@@ -57,7 +57,7 @@ export function LoginPage() {
       <div className="grid w-full max-w-4xl grid-cols-1 gap-6 lg:grid-cols-5">
         <div
           style={{ animationDelay: '0ms' }}
-          className="animate-ios-enter flex flex-col justify-between rounded-[28px] bg-[#111111] p-7 text-white shadow-[0_20px_50px_rgba(0,0,0,0.18)] lg:col-span-2"
+          className="animate-ios-enter flex flex-col justify-between rounded-[28px] bg-gradient-to-br from-[#0F2942] via-[#0B4A6F] to-[#0D9488] p-7 text-white shadow-[0_20px_50px_rgba(0,122,255,0.16)] lg:col-span-2"
         >
           <div>
             <div className="flex items-center gap-3">

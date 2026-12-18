@@ -30,7 +30,7 @@ export function PredictionCard({
     <Card className="overflow-hidden border border-black/[0.08] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#111111] text-white">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0D9488] text-white shadow-[0_2px_8px_rgba(13,148,136,0.2)]">
             <BrainCircuit className="h-5 w-5" />
           </div>
           <div>
@@ -48,7 +48,7 @@ export function PredictionCard({
               Synthetic Demo Model
             </Badge>
           )}
-          <Badge className="border-[#111111] bg-[#111111] text-white">
+          <Badge className="border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]">
             Confidence {Math.round(confidenceScore * 100)}%
           </Badge>
         </div>
@@ -71,18 +71,18 @@ export function PredictionCard({
             {predictedCleaningMinutes} minutes
           </p>
         </div>
-        <div className="rounded-2xl bg-[#111111] p-3.5 text-white">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-zinc-400">
+        <div className="rounded-2xl border border-[#99F6E4] bg-[#F0FDFA] p-3.5">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
             Expected Bed Ready
           </p>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-white">
+          <p className="mt-1 text-sm font-semibold tabular-nums text-[#0F766E]">
             {formatDateTime(predictedBedReadyAt)}
           </p>
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-center gap-2 rounded-2xl bg-[#F5F5F7] px-3.5 py-2 text-xs text-[#27272A]">
-        <Clock className="h-3.5 w-3.5 text-[#111111]" />
+      <div className="mt-3.5 flex items-center gap-2 rounded-2xl bg-[#EFF6FF] px-3.5 py-2 text-xs text-[#1E3A8A]">
+        <Clock className="h-3.5 w-3.5 text-[#007AFF]" />
         <span>
           <strong>Prediction Interval:</strong> {formatTimeRange(confidenceLowerAt, confidenceUpperAt)}
         </span>

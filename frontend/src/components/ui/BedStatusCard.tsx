@@ -11,7 +11,6 @@ export function BedStatusCard({
   delayMs?: number
 }) {
   const style = getBedStatusStyle(bed.status)
-  const dotClass = bed.status === 'Occupied' ? 'bg-[#111111]' : style.dot
 
   return (
     <button
@@ -25,7 +24,7 @@ export function BedStatusCard({
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#52525B]">
-            <span className={cn('h-2 w-2 shrink-0 rounded-full', dotClass)} />
+            <span className={cn('h-2 w-2 shrink-0 rounded-full', style.dot)} />
             {bed.status}
           </span>
           <span className="text-[11px] font-medium text-[#A1A1AA]">{bed.bed_category}</span>
