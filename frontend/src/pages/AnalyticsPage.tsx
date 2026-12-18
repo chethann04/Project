@@ -160,7 +160,7 @@ export function AnalyticsPage() {
           value={perf?.live_observed_mae_hours !== null && perf?.live_observed_mae_hours !== undefined ? `${perf.live_observed_mae_hours}h` : '-'}
           subtitle={`${perf?.observed_samples ?? 0} completed cases`}
           icon={<Activity className="h-5 w-5" />}
-          accentClass="bg-[#F0FDFA] text-[#0D9488]"
+          accentClass="bg-[#ECFDF5] text-[#047857]"
         />
       </div>
 
@@ -175,8 +175,8 @@ export function AnalyticsPage() {
                 <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="occupancy_pct" name="Occupancy %" stroke="#007AFF" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="discharges" name="Discharges" stroke="#16A34A" strokeWidth={2} />
+                <Line type="monotone" dataKey="occupancy_pct" name="Occupancy %" stroke="#047857" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="discharges" name="Discharges" stroke="#D97706" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -191,7 +191,7 @@ export function AnalyticsPage() {
                 <XAxis dataKey="hour" tick={{ fontSize: 10, fill: '#71717A' }} interval={2} />
                 <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
-                <Bar dataKey="admissions" name="Admissions" fill="#0D9488" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="admissions" name="Admissions" fill="#0F766E" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -15,6 +15,7 @@ import { AdmissionsPage } from '@/pages/AdmissionsPage'
 import { AnalyticsPage } from '@/pages/AnalyticsPage'
 import { AdminPage } from '@/pages/AdminPage'
 import { Skeleton } from '@/components/ui/Primitives'
+import { KineticIntro } from '@/components/ui/KineticIntro'
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -64,6 +65,7 @@ export function App() {
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
         <ToastProvider>
+          <KineticIntro />
           <BrowserRouter>
             <Routes>
               <Route path="/login" element={<LoginPage />} />

@@ -86,16 +86,16 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-screen bg-[#F5F5F7] text-[#111111]">
+    <div className="flex min-h-screen bg-[#F7F5F0] text-[#1C1917]">
       <aside
         className={cn(
-          'hidden border-r border-black/[0.06] bg-white/90 backdrop-blur-xl transition-all duration-200 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col',
+          'hidden border-r border-[#E7E2D8] bg-white/95 backdrop-blur-xl transition-all duration-200 lg:sticky lg:top-0 lg:flex lg:h-screen lg:flex-col',
           collapsed ? 'w-[74px]' : 'w-64'
         )}
       >
         <div className="flex h-16 items-center justify-between border-b border-black/[0.05] px-4">
           <Link to="/" className="flex items-center gap-2.5 overflow-hidden">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#007AFF] to-[#0D9488] text-white shadow-[0_4px_12px_rgba(0,122,255,0.24)]">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#047857] to-[#0D9488] text-white shadow-[0_4px_12px_rgba(4,120,87,0.24)]">
               <Activity className="h-5 w-5" />
             </div>
             {!collapsed && (
@@ -129,8 +129,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                 className={cn(
                   'flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-[13px] transition-all duration-150 active:scale-[0.98]',
                   active
-                    ? 'bg-[#007AFF] font-semibold text-white shadow-[0_4px_12px_rgba(0,122,255,0.22)]'
-                    : 'font-medium text-[#52525B] hover:bg-[#F4F4F5] hover:text-[#111111]'
+                    ? 'bg-[#047857] font-semibold text-white shadow-[0_4px_12px_rgba(4,120,87,0.22)]'
+                    : 'font-medium text-[#57534E] hover:bg-[#F2EFE9] hover:text-[#1C1917]'
                 )}
               >
                 <span className={active ? 'text-white' : 'text-[#71717A]'}>{item.icon}</span>
@@ -142,8 +142,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
 
         <div className="border-t border-black/[0.05] p-3">
           {!collapsed && user && (
-            <div className="mb-2.5 rounded-2xl bg-[#F5F5F7] p-3">
-              <div className="truncate text-xs font-semibold text-[#111111]">
+            <div className="mb-2.5 rounded-2xl bg-[#F7F5F0] p-3">
+              <div className="truncate text-xs font-semibold text-[#1C1917]">
                 {user.full_name}
               </div>
               <div className="mt-0.5 truncate text-[11px] font-medium text-[#71717A]">
@@ -166,8 +166,8 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
           <div className="animate-ios-backdrop fixed inset-0 bg-black/20 backdrop-blur-xs" onClick={() => setMobileMenuOpen(false)} />
           <div className="animate-ios-sheet relative z-10 flex w-72 flex-col rounded-r-[28px] bg-white/95 p-4 shadow-2xl backdrop-blur-xl">
             <div className="flex items-center justify-between border-b border-black/[0.05] pb-3">
-              <div className="flex items-center gap-2 font-semibold text-[#111111]">
-                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#007AFF] to-[#0D9488] text-white">
+              <div className="flex items-center gap-2 font-semibold text-[#1C1917]">
+                <div className="flex h-8 w-8 items-center justify-center rounded-xl bg-gradient-to-br from-[#047857] to-[#0D9488] text-white">
                   <Activity className="h-4 w-4" />
                 </div>
                 BedFlow AI
@@ -189,7 +189,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
                     onClick={() => setMobileMenuOpen(false)}
                     className={cn(
                       'flex items-center gap-3 rounded-2xl px-3.5 py-2.5 text-sm font-medium',
-                      active ? 'bg-[#007AFF] font-semibold text-white' : 'text-[#52525B]'
+                      active ? 'bg-[#047857] font-semibold text-white' : 'text-[#57534E]'
                     )}
                   >
                     {item.icon}
@@ -206,7 +206,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
       )}
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-black/[0.06] bg-[#F5F5F7]/85 px-4 backdrop-blur-xl lg:px-7">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b border-[#E7E2D8] bg-[#F7F5F0]/90 px-4 backdrop-blur-xl lg:px-7">
           <div className="flex items-center gap-3">
             <button
               onClick={() => setMobileMenuOpen(true)}
@@ -243,7 +243,7 @@ export function AppLayout({ children }: { children: React.ReactNode }) {
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#007AFF] px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[#047857] px-1 text-[10px] font-semibold text-white">
                     {unreadCount}
                   </span>
                 )}

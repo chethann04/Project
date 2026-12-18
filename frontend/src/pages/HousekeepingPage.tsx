@@ -82,7 +82,7 @@ export function HousekeepingPage() {
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <KpiCard delayMs={0} title="Awaiting Cleaning" value={pendingCnt} icon={<Clock className="h-5 w-5" />} accentClass="bg-[#FFF7ED] text-[#9A3412]" />
-        <KpiCard delayMs={50} title="In Progress" value={progressCnt} icon={<Droplets className="h-5 w-5" />} accentClass="bg-[#EFF6FF] text-[#007AFF]" />
+        <KpiCard delayMs={50} title="In Progress" value={progressCnt} icon={<Droplets className="h-5 w-5" />} accentClass="bg-[#F0FDFA] text-[#0F766E]" />
         <KpiCard delayMs={100} title="Completed" value={completedCnt} icon={<CheckCircle2 className="h-5 w-5" />} accentClass="bg-[#F4FBF7] text-[#14532D]" />
         <KpiCard delayMs={150} title="Overdue Tasks" value={overdueCnt} icon={<AlertTriangle className="h-5 w-5" />} accentClass="bg-[#FEF2F2] text-[#991B1B]" />
       </div>
@@ -143,7 +143,7 @@ export function HousekeepingPage() {
                             t.status === 'Completed'
                               ? 'border-[#D1FAE5] bg-[#F4FBF7] text-[#14532D]'
                               : t.status === 'In Progress'
-                                ? 'border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]'
+                                ? 'border-[#99F6E4] bg-[#F0FDFA] text-[#0F766E]'
                                 : t.status === 'Maintenance Hold'
                                   ? 'border-[#FECACA] bg-[#FEF2F2] text-[#991B1B]'
                                   : 'border-[#FED7AA] bg-[#FFF7ED] text-[#9A3412]'

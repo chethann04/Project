@@ -197,7 +197,7 @@ export function DashboardPage() {
           value={kpis.total_beds}
           subtitle={`${kpis.reserved_beds} reserved`}
           icon={<BedDouble className="h-5 w-5" />}
-          accentClass="bg-[#EFF6FF] text-[#007AFF]"
+          accentClass="bg-[#F2EFE9] text-[#57534E]"
         />
         <KpiCard
           delayMs={45}
@@ -205,7 +205,7 @@ export function DashboardPage() {
           value={kpis.occupied_beds}
           subtitle={`${kpis.discharge_pending_beds} discharge pending`}
           icon={<Activity className="h-5 w-5" />}
-          accentClass="bg-[#E0F2FE] text-[#0369A1]"
+          accentClass="bg-[#F0FDFA] text-[#0F766E]"
         />
         <KpiCard
           delayMs={90}
@@ -213,7 +213,7 @@ export function DashboardPage() {
           value={kpis.available_beds}
           subtitle="Ready for immediate assignment"
           icon={<CheckCircle2 className="h-5 w-5" />}
-          accentClass="bg-[#F0FDF4] text-[#16A34A]"
+          accentClass="bg-[#ECFDF5] text-[#047857]"
         />
         <KpiCard
           delayMs={135}
@@ -221,7 +221,7 @@ export function DashboardPage() {
           value={kpis.beds_under_cleaning}
           subtitle="Awaiting or in sanitization"
           icon={<Droplets className="h-5 w-5" />}
-          accentClass="bg-[#FFF7ED] text-[#EA580C]"
+          accentClass="bg-[#FFF7ED] text-[#C2410C]"
         />
         <KpiCard
           delayMs={180}
@@ -229,7 +229,7 @@ export function DashboardPage() {
           value={kpis.beds_under_maintenance}
           subtitle="Biomedical / engineering hold"
           icon={<Wrench className="h-5 w-5" />}
-          accentClass="bg-[#FEF2F2] text-[#DC2626]"
+          accentClass="bg-[#FEF2F2] text-[#B91C1C]"
         />
         <KpiCard
           delayMs={225}
@@ -237,7 +237,7 @@ export function DashboardPage() {
           value={kpis.expected_discharges_today}
           subtitle="AI-estimated within 24h"
           icon={<Clock className="h-5 w-5" />}
-          accentClass="bg-[#FFFBEB] text-[#D97706]"
+          accentClass="bg-[#FFFBEB] text-[#B45309]"
         />
         <KpiCard
           delayMs={270}
@@ -245,7 +245,7 @@ export function DashboardPage() {
           value={kpis.predicted_bed_availability_24h}
           subtitle="Projected open capacity (24h)"
           icon={<TrendingUp className="h-5 w-5" />}
-          accentClass="bg-[#F0FDFA] text-[#0D9488]"
+          accentClass="bg-[#ECFDF5] text-[#059669]"
         />
         <KpiCard
           delayMs={315}
@@ -255,8 +255,8 @@ export function DashboardPage() {
           icon={<Activity className="h-5 w-5" />}
           accentClass={
             kpis.occupancy_percentage >= 85
-              ? 'bg-[#FEF2F2] text-[#DC2626]'
-              : 'bg-[#EFF6FF] text-[#1D4ED8]'
+              ? 'bg-[#FEF2F2] text-[#B91C1C]'
+              : 'bg-[#F0FDFA] text-[#0F766E]'
           }
         />
       </div>
@@ -275,9 +275,9 @@ export function DashboardPage() {
                 <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="occupied" name="Occupied" stackId="a" fill="#007AFF" />
-                <Bar dataKey="cleaning" name="Cleaning" stackId="a" fill="#F59E0B" />
-                <Bar dataKey="available" name="Available" stackId="a" fill="#16A34A" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="occupied" name="Occupied" stackId="a" fill="#0F766E" />
+                <Bar dataKey="cleaning" name="Cleaning" stackId="a" fill="#D97706" />
+                <Bar dataKey="available" name="Available" stackId="a" fill="#10B981" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -302,16 +302,16 @@ export function DashboardPage() {
                   type="monotone"
                   dataKey="projected_available"
                   name="Projected Available"
-                  stroke="#16A34A"
-                  fill="#16A34A"
+                  stroke="#047857"
+                  fill="#047857"
                   fillOpacity={0.14}
                 />
                 <Area
                   type="monotone"
                   dataKey="projected_occupied"
                   name="Projected Occupied"
-                  stroke="#007AFF"
-                  fill="#007AFF"
+                  stroke="#D97706"
+                  fill="#D97706"
                   fillOpacity={0.1}
                 />
               </AreaChart>

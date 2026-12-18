@@ -15,7 +15,7 @@ export function Card({
     <div
       style={style}
       className={cn(
-        'animate-ios-enter rounded-[22px] border border-black/[0.06] bg-white shadow-[0_1px_2px_rgba(0,0,0,0.03),0_8px_24px_rgba(0,0,0,0.03)]',
+        'animate-ios-enter rounded-[22px] border border-[#E7E2D8] bg-white shadow-[0_1px_2px_rgba(28,25,23,0.03),0_8px_24px_rgba(28,25,23,0.04)]',
         className
       )}
     >
@@ -35,11 +35,11 @@ export function Button({
   size?: 'sm' | 'md' | 'lg'
 }) {
   const variants = {
-    primary: 'bg-[#007AFF] text-white shadow-[0_2px_8px_rgba(0,122,255,0.22)] hover:bg-[#0066D6] disabled:bg-[#007AFF]/40',
-    secondary: 'bg-[#0D9488] text-white shadow-[0_2px_8px_rgba(13,148,136,0.2)] hover:bg-[#0F766E] disabled:bg-[#0D9488]/40',
-    outline: 'border border-black/[0.1] bg-white text-[#111111] shadow-[0_1px_2px_rgba(0,0,0,0.03)] hover:bg-[#F4F4F5]',
+    primary: 'bg-[#047857] text-white shadow-[0_2px_8px_rgba(4,120,87,0.22)] hover:bg-[#065F46] disabled:bg-[#047857]/40',
+    secondary: 'bg-[#B45309] text-white shadow-[0_2px_8px_rgba(180,83,9,0.18)] hover:bg-[#92400E] disabled:bg-[#B45309]/40',
+    outline: 'border border-[#E2DDD3] bg-white text-[#1C1917] shadow-[0_1px_2px_rgba(28,25,23,0.03)] hover:bg-[#F2EFE9]',
     danger: 'bg-[#DC2626] text-white shadow-[0_2px_8px_rgba(220,38,38,0.16)] hover:bg-[#B91C1C] disabled:bg-[#DC2626]/35',
-    ghost: 'text-[#52525B] hover:bg-black/[0.05]',
+    ghost: 'text-[#57534E] hover:bg-[#F2EFE9]',
   }
   const sizes = {
     sm: 'px-3 py-1.5 text-xs',
@@ -85,7 +85,7 @@ export function KpiCard({
   value,
   subtitle,
   icon,
-  accentClass = 'text-[#007AFF] bg-[#EFF6FF]',
+  accentClass = 'text-[#047857] bg-[#ECFDF5]',
   delayMs = 0,
 }: {
   title: string

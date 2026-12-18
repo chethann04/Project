@@ -30,7 +30,7 @@ export function PredictionCard({
     <Card className="overflow-hidden border border-black/[0.08] bg-white p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-3">
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#0D9488] text-white shadow-[0_2px_8px_rgba(13,148,136,0.2)]">
+          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-[#047857] text-white shadow-[0_2px_8px_rgba(4,120,87,0.22)]">
             <BrainCircuit className="h-5 w-5" />
           </div>
           <div>
@@ -48,41 +48,41 @@ export function PredictionCard({
               Synthetic Demo Model
             </Badge>
           )}
-          <Badge className="border-[#BFDBFE] bg-[#EFF6FF] text-[#1D4ED8]">
+          <Badge className="border-[#FDE68A] bg-[#FFFBEB] text-[#B45309]">
             Confidence {Math.round(confidenceScore * 100)}%
           </Badge>
         </div>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-        <div className="rounded-2xl bg-[#F5F5F7] p-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">
+        <div className="rounded-2xl bg-[#F7F5F0] p-3.5">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">
             Expected Discharge
           </p>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-[#111111]">
+          <p className="mt-1 text-sm font-semibold tabular-nums text-[#1C1917]">
             {formatDateTime(predictedDischargeAt)}
           </p>
         </div>
-        <div className="rounded-2xl bg-[#F5F5F7] p-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#71717A]">
+        <div className="rounded-2xl bg-[#F7F5F0] p-3.5">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#78716C]">
             Est. Cleaning Time
           </p>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-[#111111]">
+          <p className="mt-1 text-sm font-semibold tabular-nums text-[#1C1917]">
             {predictedCleaningMinutes} minutes
           </p>
         </div>
-        <div className="rounded-2xl border border-[#99F6E4] bg-[#F0FDFA] p-3.5">
-          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#0F766E]">
+        <div className="rounded-2xl border border-[#A7F3D0] bg-[#ECFDF5] p-3.5">
+          <p className="text-[10px] font-semibold uppercase tracking-wider text-[#047857]">
             Expected Bed Ready
           </p>
-          <p className="mt-1 text-sm font-semibold tabular-nums text-[#0F766E]">
+          <p className="mt-1 text-sm font-semibold tabular-nums text-[#065F46]">
             {formatDateTime(predictedBedReadyAt)}
           </p>
         </div>
       </div>
 
-      <div className="mt-3.5 flex items-center gap-2 rounded-2xl bg-[#EFF6FF] px-3.5 py-2 text-xs text-[#1E3A8A]">
-        <Clock className="h-3.5 w-3.5 text-[#007AFF]" />
+      <div className="mt-3.5 flex items-center gap-2 rounded-2xl bg-[#FFFBEB] px-3.5 py-2 text-xs text-[#92400E]">
+        <Clock className="h-3.5 w-3.5 text-[#B45309]" />
         <span>
           <strong>Prediction Interval:</strong> {formatTimeRange(confidenceLowerAt, confidenceUpperAt)}
         </span>

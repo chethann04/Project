@@ -309,8 +309,8 @@ export function PredictionsPage() {
                         <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Line type="monotone" dataKey="expected_available_beds" name="Available Beds" stroke="#16A34A" strokeWidth={2.5} />
-                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#007AFF" strokeWidth={2.5} />
+                        <Line type="monotone" dataKey="expected_available_beds" name="Available Beds" stroke="#047857" strokeWidth={2.5} />
+                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#D97706" strokeWidth={2.5} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -326,8 +326,8 @@ export function PredictionsPage() {
                         <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#0D9488" radius={[6, 6, 0, 0]} />
-                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#F59E0B" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#047857" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#D97706" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -510,10 +510,10 @@ export function PredictionsPage() {
                   >
                     <div>
                       <div className="flex items-center gap-2 font-semibold">
-                        <BrainCircuit className="h-4 w-4 text-[#0D9488]" />
+                        <BrainCircuit className="h-4 w-4 text-[#047857]" />
                         {m.version_tag}
                         {m.is_active && (
-                          <Badge className="border-[#BBF7D0] bg-[#F0FDF4] text-[#15803D]">Active</Badge>
+                          <Badge className="border-[#A7F3D0] bg-[#ECFDF5] text-[#065F46]">Active</Badge>
                         )}
                       </div>
                       <div className="mt-1 text-[#71717A]">

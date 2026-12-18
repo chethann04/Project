@@ -3,13 +3,13 @@
 @layer base {
   :root {
     color-scheme: light;
-    --surface-canvas: #F5F5F7;
+    --surface-canvas: #F7F5F0;
     --surface-card: #FFFFFF;
-    --surface-subtle: #F4F4F5;
-    --ink-primary: #111111;
-    --ink-secondary: #52525B;
-    --ink-muted: #71717A;
-    --accent-primary: #111111;
+    --surface-subtle: #F2EFE9;
+    --ink-primary: #1C1917;
+    --ink-secondary: #57534E;
+    --ink-muted: #78716C;
+    --accent-primary: #047857;
   }
 
   body {
@@ -80,6 +80,55 @@
   }
 }
 
+@keyframes kineticFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes kineticFloatReverse {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-16px, 14px, 0) scale(0.96);
+  }
+}
+
+@keyframes kineticWordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes kineticDraw {
+  0% {
+    stroke-dashoffset: 240;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes kineticProgress {
+  0% {
+    width: 0%;
+  }
+  100% {
+    width: 100%;
+  }
+}
+
 .animate-ios-enter {
   animation: iosEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -100,12 +149,38 @@
   animation: iosBackdrop 0.24s ease-out both;
 }
 
+.animate-kinetic-float {
+  animation: kineticFloat 8s ease-in-out infinite;
+}
+
+.animate-kinetic-float-reverse {
+  animation: kineticFloatReverse 10s ease-in-out infinite;
+}
+
+.animate-kinetic-word {
+  animation: kineticWordReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-kinetic-draw {
+  stroke-dasharray: 240;
+  animation: kineticDraw 1.8s cubic-bezier(0.22, 1, 0.36, 1) infinite alternate;
+}
+
+.animate-kinetic-progress {
+  animation: kineticProgress 2.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ios-enter,
   .animate-ios-modal,
   .animate-ios-sheet,
   .animate-ios-popover,
-  .animate-ios-backdrop {
+  .animate-ios-backdrop,
+  .animate-kinetic-float,
+  .animate-kinetic-float-reverse,
+  .animate-kinetic-word,
+  .animate-kinetic-draw,
+  .animate-kinetic-progress {
     animation: none !important;
   }
 }
