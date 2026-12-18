@@ -6,26 +6,29 @@ import { cn, formatDateTime, getBedStatusStyle } from '@/utils/formatters'
 export function BedStatusCard({
   bed,
   onClick,
+  delayMs = 0,
 }: {
   bed: Bed
   onClick: (bed: Bed) => void
+  delayMs?: number
 }) {
   const style = getBedStatusStyle(bed.status)
   return (
     <button
       type="button"
       onClick={() => onClick(bed)}
+      style={{ animationDelay: `${delayMs}ms` }}
       className={cn(
-        'w-full rounded-[22px] bg-white p-4 text-left shadow-[0_1px_2px_rgba(16,24,40,0.03),0_4px_12px_rgba(16,24,40,0.03)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(16,24,40,0.07)] active:scale-[0.98]',
+        'animate-ios-enter w-full rounded-[22px] bg-white p-4 text-left shadow-[0_2px_10px_rgba(15,23,42,0.03)] transition-all duration-150 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(79,70,229,0.08)] active:scale-[0.98]',
         style.cardAccent
       )}
     >
       <div className="flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#111827]">
-          <BedDouble className="h-3.5 w-3.5 text-[#6B7280]" />
+        <div className="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#0F172A]">
+          <BedDouble className="h-3.5 w-3.5 text-[#64748B]" />
           {bed.bed_code}
         </div>
-        <span className="rounded-full bg-[#F5F6F8] px-2 py-0.5 text-[10px] font-medium text-[#6B7280]">
+        <span className="rounded-full bg-[#F1F5F9] px-2 py-0.5 text-[10px] font-medium text-[#475569]">
           {bed.bed_category}
         </span>
       </div>
@@ -37,20 +40,20 @@ export function BedStatusCard({
         </Badge>
       </div>
 
-      <div className="mt-3 space-y-1 text-xs text-[#6B7280]">
-        <div className="truncate font-medium text-[#374151]">
+      <div className="mt-3 space-y-1 text-xs text-[#64748B]">
+        <div className="truncate font-medium text-[#334155]">
           {bed.ward_name} - Rm {bed.room_number}
         </div>
         {bed.current_patient_name ? (
-          <div className="flex items-center gap-1.5 truncate font-medium text-[#111827]">
-            <User className="h-3 w-3 shrink-0 text-[#1D3557]" />
+          <div className="flex items-center gap-1.5 truncate font-medium text-[#0F172A]">
+            <User className="h-3 w-3 shrink-0 text-[#4F46E5]" />
             <span className="truncate">{bed.current_patient_name}</span>
           </div>
         ) : (
-          <div className="text-[11px] text-[#9CA3AF]">No active occupant</div>
+          <div className="text-[11px] text-[#94A3B8]">No active occupant</div>
         )}
         {bed.predicted_bed_ready_at && (
-          <div className="flex items-center gap-1 text-[11px] font-medium text-[#2A6F68]">
+          <div className="flex items-center gap-1 text-[11px] font-medium text-[#0891B2]">
             <Clock className="h-3 w-3 shrink-0" />
             <span>Ready est: {formatDateTime(bed.predicted_bed_ready_at)}</span>
           </div>

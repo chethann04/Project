@@ -81,18 +81,18 @@ export function HousekeepingPage() {
   return (
     <div className="space-y-5">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <KpiCard title="Awaiting Cleaning" value={pendingCnt} icon={<Clock className="h-5 w-5" />} accentClass="bg-[#FDF3EC] text-[#9C4A1A]" />
-        <KpiCard title="In Progress" value={progressCnt} icon={<Droplets className="h-5 w-5" />} accentClass="bg-[#EFF4FA] text-[#1D3557]" />
-        <KpiCard title="Completed" value={completedCnt} icon={<CheckCircle2 className="h-5 w-5" />} accentClass="bg-[#EEF7F2] text-[#1E6B47]" />
-        <KpiCard title="Overdue Tasks" value={overdueCnt} icon={<AlertTriangle className="h-5 w-5" />} accentClass="bg-[#FDF0F0] text-[#9B2C2C]" />
+        <KpiCard delayMs={0} title="Awaiting Cleaning" value={pendingCnt} icon={<Clock className="h-5 w-5" />} accentClass="bg-[#FFF7ED] text-[#C2410C]" />
+        <KpiCard delayMs={50} title="In Progress" value={progressCnt} icon={<Droplets className="h-5 w-5" />} accentClass="bg-[#EEF2FF] text-[#4F46E5]" />
+        <KpiCard delayMs={100} title="Completed" value={completedCnt} icon={<CheckCircle2 className="h-5 w-5" />} accentClass="bg-[#ECFDF5] text-[#047857]" />
+        <KpiCard delayMs={150} title="Overdue Tasks" value={overdueCnt} icon={<AlertTriangle className="h-5 w-5" />} accentClass="bg-[#FFF1F2] text-[#BE123C]" />
       </div>
 
       <Card className="flex flex-wrap items-center justify-between gap-3 p-4">
-        <h2 className="text-sm font-semibold text-[#111827]">Bed Sanitization & Preparation Queue</h2>
+        <h2 className="text-sm font-semibold text-[#0F172A]">Bed Sanitization & Preparation Queue</h2>
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-full bg-[#F5F6F8] px-3.5 py-2 text-xs font-semibold text-[#111827]"
+          className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A]"
         >
           <option value="">All Tasks</option>
           <option value="Pending">Pending</option>
@@ -113,7 +113,7 @@ export function HousekeepingPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-black/[0.06] bg-[#FAFAFB] text-[#6B7280]">
+                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]">
                   <th className="px-5 py-3.5 font-semibold">Bed / Ward</th>
                   <th className="px-4 py-3.5 font-semibold">Cleaning Type</th>
                   <th className="px-4 py-3.5 font-semibold">Status</th>
@@ -123,47 +123,47 @@ export function HousekeepingPage() {
                   <th className="px-5 py-3.5 font-semibold">Actions</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-black/[0.05]">
+              <tbody className="divide-y divide-[#F1F5F9]">
                 {tasks.map((t) => (
                   <tr key={t.id}>
                     <td className="px-5 py-3.5">
-                      <div className="font-mono font-semibold text-[#111827]">{t.bed_code}</div>
-                      <div className="text-[11px] text-[#6B7280]">
+                      <div className="font-mono font-semibold text-[#0F172A]">{t.bed_code}</div>
+                      <div className="text-[11px] text-[#64748B]">
                         {t.department_name} - {t.ward_name}
                       </div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="font-medium text-[#111827]">{t.cleaning_type}</div>
-                      <div className="text-[11px] text-[#6B7280]">Category: {t.bed_category}</div>
+                      <div className="font-medium text-[#0F172A]">{t.cleaning_type}</div>
+                      <div className="text-[11px] text-[#64748B]">Category: {t.bed_category}</div>
                     </td>
                     <td className="px-4 py-3.5">
                       <div className="flex flex-wrap items-center gap-1">
                         <Badge
                           className={
                             t.status === 'Completed'
-                              ? 'border-[#D1EADF] bg-[#EEF7F2] text-[#1E6B47]'
+                              ? 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]'
                               : t.status === 'In Progress'
-                                ? 'border-[#D3E0EE] bg-[#EFF4FA] text-[#1D3557]'
+                                ? 'border-[#C7D2FE] bg-[#EEF2FF] text-[#3730A3]'
                                 : t.status === 'Maintenance Hold'
-                                  ? 'border-[#F5CECE] bg-[#FDF0F0] text-[#9B2C2C]'
-                                  : 'border-[#F4D8C4] bg-[#FDF3EC] text-[#9C4A1A]'
+                                  ? 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]'
+                                  : 'border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]'
                           }
                         >
                           {t.status}
                         </Badge>
                         {t.is_overdue && (
-                          <Badge className="border-[#F5CECE] bg-[#FDF0F0] text-[#9B2C2C]">Overdue</Badge>
+                          <Badge className="border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]">Overdue</Badge>
                         )}
                       </div>
                     </td>
                     <td className="px-4 py-3.5 tabular-nums">
                       {t.estimated_duration_minutes}m est
                       {t.actual_duration_minutes !== null && t.actual_duration_minutes !== undefined && (
-                        <div className="font-semibold text-[#2A6F68]">{t.actual_duration_minutes}m actual</div>
+                        <div className="font-semibold text-[#0891B2]">{t.actual_duration_minutes}m actual</div>
                       )}
                     </td>
-                    <td className="px-4 py-3.5 text-[#374151]">{t.assigned_to_name || 'Unassigned'}</td>
-                    <td className="px-4 py-3.5 text-[11px] tabular-nums text-[#6B7280]">
+                    <td className="px-4 py-3.5 text-[#334155]">{t.assigned_to_name || 'Unassigned'}</td>
+                    <td className="px-4 py-3.5 text-[11px] tabular-nums text-[#64748B]">
                       <div>Created: {formatDateTime(t.created_at)}</div>
                       {t.completed_at && <div>Done: {formatDateTime(t.completed_at)}</div>}
                     </td>
@@ -201,23 +201,23 @@ export function HousekeepingPage() {
           className="space-y-4 text-sm"
         >
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Issue Type</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Issue Type</label>
             <input
               required
               value={issueType}
               onChange={(e) => setIssueType(e.target.value)}
               placeholder="e.g. Plumbing leak / Electrical fault"
-              className="mt-1 w-full rounded-2xl bg-[#F5F6F8] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#6B7280]">Details</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Details</label>
             <textarea
               required
               rows={3}
               value={issueDesc}
               onChange={(e) => setIssueDesc(e.target.value)}
-              className="mt-1 w-full rounded-2xl bg-[#F5F6F8] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
             />
           </div>
           <div className="flex justify-end gap-2">

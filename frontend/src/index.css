@@ -3,14 +3,14 @@
 @layer base {
   :root {
     color-scheme: light;
-    --surface-canvas: #F5F6F8;
+    --surface-canvas: #F7F8FC;
     --surface-card: #FFFFFF;
-    --surface-subtle: #EEF0F4;
-    --ink-primary: #111827;
-    --ink-secondary: #4B5563;
-    --ink-muted: #6B7280;
-    --accent-primary: #1D3557;
-    --accent-secondary: #2A6F68;
+    --surface-subtle: #EFF2F9;
+    --ink-primary: #0F172A;
+    --ink-secondary: #475569;
+    --ink-muted: #64748B;
+    --accent-primary: #4F46E5;
+    --accent-secondary: #0891B2;
   }
 
   body {
@@ -27,6 +27,90 @@
   }
 }
 
+/* iOS-inspired arrival animations */
+@keyframes iosEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iosModalPop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iosSheetSlide {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes iosPopover {
+  0% {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes iosBackdrop {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.animate-ios-enter {
+  animation: iosEnter 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ios-modal {
+  animation: iosModalPop 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ios-sheet {
+  animation: iosSheetSlide 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ios-popover {
+  animation: iosPopover 0.22s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-ios-backdrop {
+  animation: iosBackdrop 0.24s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ios-enter,
+  .animate-ios-modal,
+  .animate-ios-sheet,
+  .animate-ios-popover,
+  .animate-ios-backdrop {
+    animation: none !important;
+  }
+}
+
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -37,6 +121,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(17, 24, 39, 0.14);
+  background: rgba(79, 70, 229, 0.16);
   border-radius: 9999px;
 }

@@ -31,15 +31,15 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((t) => (
           <div
             key={t.id}
-            className="flex items-center justify-between gap-3 rounded-2xl border border-black/[0.06] bg-white/95 px-4 py-3 text-sm text-[#111827] shadow-[0_12px_32px_rgba(16,24,40,0.12)] backdrop-blur-xl"
+            className="animate-ios-enter flex items-center justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white/95 px-4 py-3 text-sm text-[#0F172A] shadow-[0_12px_32px_rgba(15,23,42,0.12)] backdrop-blur-xl"
           >
             <div className="flex items-center gap-2.5">
               {t.type === 'success' ? (
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#EEF7F2] text-[#1E6B47]">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#ECFDF5] text-[#047857]">
                   <CheckCircle2 className="h-4 w-4" />
                 </div>
               ) : (
-                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FDF0F0] text-[#9B2C2C]">
+                <div className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#FFF1F2] text-[#BE123C]">
                   <AlertTriangle className="h-4 w-4" />
                 </div>
               )}
@@ -47,7 +47,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
             </div>
             <button
               onClick={() => setToasts((prev) => prev.filter((x) => x.id !== t.id))}
-              className="rounded-full p-1 text-[#6B7280] hover:bg-black/5"
+              className="rounded-full p-1 text-[#64748B] hover:bg-black/5"
             >
               <X className="h-3.5 w-3.5" />
             </button>
