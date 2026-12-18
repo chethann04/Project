@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     NEON_BRANCH_ID: Optional[str] = None
 
     CORS_ORIGINS: str = "http://localhost:5173,http://127.0.0.1:5173,http://localhost:3000"
+    CORS_ORIGIN_REGEX: Optional[str] = r"^https://[a-zA-Z0-9-]+\.vercel\.app$"
 
     ML_ARTIFACTS_DIR: str = str(PROJECT_ROOT / "ml" / "models")
     ML_DATASETS_DIR: str = str(PROJECT_ROOT / "ml" / "datasets")
