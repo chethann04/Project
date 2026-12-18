@@ -216,7 +216,7 @@ export function PatientsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
             <div className="relative min-w-56 flex-1 sm:max-w-xs">
-              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94A3B8]" />
+              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#A1A1AA]" />
               <input
                 type="text"
                 value={search}
@@ -225,7 +225,7 @@ export function PatientsPage() {
                   setPage(1)
                 }}
                 placeholder="Search synthetic name, MRN, diagnosis..."
-                className="w-full rounded-full bg-[#F7F8FC] py-2 pl-9 pr-4 text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20"
+                className="w-full rounded-full bg-[#F5F5F7] py-2 pl-9 pr-4 text-sm text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/15"
               />
             </div>
 
@@ -235,7 +235,7 @@ export function PatientsPage() {
                 setDeptFilter(e.target.value)
                 setPage(1)
               }}
-              className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A] focus:outline-none"
+              className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111] focus:outline-none"
             >
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -251,7 +251,7 @@ export function PatientsPage() {
                 setStatusFilter(e.target.value)
                 setPage(1)
               }}
-              className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A] focus:outline-none"
+              className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111] focus:outline-none"
             >
               <option value="">All Statuses</option>
               {['Admitted', 'Under Treatment', 'Recovering', 'Discharge Assessment', 'Discharged'].map((s) => (
@@ -281,7 +281,7 @@ export function PatientsPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[#64748B]">
+                <tr className="border-b border-black/[0.06] bg-[#FAFAFA] text-[#71717A]">
                   <th className="px-5 py-3.5 font-semibold">Patient / MRN</th>
                   <th className="px-4 py-3.5 font-semibold">Department</th>
                   <th className="px-4 py-3.5 font-semibold">Bed</th>
@@ -291,39 +291,39 @@ export function PatientsPage() {
                   <th className="px-5 py-3.5 font-semibold">Bed Ready Est.</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-black/[0.05]">
                 {patients.map((p) => (
                   <tr
                     key={p.id}
                     onClick={() => setSelectedPatient(p)}
-                    className="cursor-pointer transition-colors hover:bg-[#EEF2FF]/60"
+                    className="cursor-pointer transition-colors hover:bg-[#F5F5F7]"
                   >
                     <td className="px-5 py-3.5">
-                      <div className="font-semibold text-[#0F172A]">{p.full_name}</div>
-                      <div className="text-[11px] text-[#64748B]">
+                      <div className="font-semibold text-[#111111]">{p.full_name}</div>
+                      <div className="text-[11px] text-[#71717A]">
                         {p.mrn} - {p.age}y {p.gender}
                       </div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="font-medium text-[#0F172A]">{p.department_name || '-'}</div>
-                      <div className="text-[11px] text-[#64748B]">{p.admission_type}</div>
+                      <div className="font-medium text-[#111111]">{p.department_name || '-'}</div>
+                      <div className="text-[11px] text-[#71717A]">{p.admission_type}</div>
                     </td>
-                    <td className="px-4 py-3.5 font-mono font-semibold text-[#4F46E5]">
+                    <td className="px-4 py-3.5 font-mono font-semibold text-[#111111]">
                       {p.assigned_bed_code || 'Unassigned'}
                     </td>
                     <td className="px-4 py-3.5">
-                      <div className="max-w-44 truncate text-[#334155]">{p.primary_diagnosis}</div>
-                      <div className="text-[11px] text-[#64748B]">{p.treatment_category}</div>
+                      <div className="max-w-44 truncate text-[#3F3F46]">{p.primary_diagnosis}</div>
+                      <div className="text-[11px] text-[#71717A]">{p.treatment_category}</div>
                     </td>
                     <td className="px-4 py-3.5">
-                      <Badge className="border-[#E2E8F0] bg-[#F1F5F9] text-[#334155]">
+                      <Badge className="border-black/[0.08] bg-[#F4F4F5] text-[#27272A]">
                         {p.current_status}
                       </Badge>
                     </td>
                     <td className="px-4 py-3.5 tabular-nums">
                       {p.latest_prediction ? formatDateTime(p.latest_prediction.predicted_discharge_at) : '-'}
                     </td>
-                    <td className="px-5 py-3.5 font-semibold tabular-nums text-[#0891B2]">
+                    <td className="px-5 py-3.5 font-semibold tabular-nums text-[#111111]">
                       {p.latest_prediction ? formatDateTime(p.latest_prediction.predicted_bed_ready_at) : '-'}
                     </td>
                   </tr>
@@ -331,8 +331,8 @@ export function PatientsPage() {
               </tbody>
             </table>
           </div>
-          <div className="flex items-center justify-between border-t border-[#E2E8F0] px-5 py-3.5 text-xs">
-            <span className="text-[#64748B]">
+          <div className="flex items-center justify-between border-t border-black/[0.06] px-5 py-3.5 text-xs">
+            <span className="text-[#71717A]">
               Page {page} of {totalPages} ({data?.total || 0} patients)
             </span>
             <div className="flex gap-2">
@@ -406,39 +406,39 @@ export function PatientsPage() {
 
             {selectedPatient.active_admission_id && hasPermission('patients:progress') && (
               <Card className="p-4">
-                <div className="flex items-center gap-2 text-sm font-semibold text-[#0F172A]">
-                  <Stethoscope className="h-4 w-4 text-[#4F46E5]" />
+                <div className="flex items-center gap-2 text-sm font-semibold text-[#111111]">
+                  <Stethoscope className="h-4 w-4 text-[#111111]" />
                   Update Clinical Progress
                 </div>
                 <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="font-medium text-[#64748B]">Stability Score (1-10)</label>
+                    <label className="font-medium text-[#71717A]">Stability Score (1-10)</label>
                     <input
                       type="number"
                       min={1}
                       max={10}
                       value={stability}
                       onChange={(e) => setStability(Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl bg-[#F7F8FC] px-3 py-2"
+                      className="mt-1 w-full rounded-xl bg-[#F5F5F7] px-3 py-2"
                     />
                   </div>
                   <div>
-                    <label className="font-medium text-[#64748B]">Mobility</label>
+                    <label className="font-medium text-[#71717A]">Mobility</label>
                     <select
                       value={mobility}
                       onChange={(e) => setMobility(e.target.value)}
-                      className="mt-1 w-full rounded-xl bg-[#F7F8FC] px-3 py-2"
+                      className="mt-1 w-full rounded-xl bg-[#F5F5F7] px-3 py-2"
                     >
                       <option value="Independent">Independent</option>
                       <option value="Assisted">Assisted</option>
                       <option value="Bedbound">Bedbound</option>
                     </select>
                   </div>
-                  <label className="flex items-center gap-2 font-medium text-[#334155]">
+                  <label className="flex items-center gap-2 font-medium text-[#3F3F46]">
                     <input type="checkbox" checked={oxygenDep} onChange={(e) => setOxygenDep(e.target.checked)} />
                     Oxygen dependency
                   </label>
-                  <label className="flex items-center gap-2 font-medium text-[#334155]">
+                  <label className="flex items-center gap-2 font-medium text-[#3F3F46]">
                     <input type="checkbox" checked={vitalsOk} onChange={(e) => setVitalsOk(e.target.checked)} />
                     Vitals stable
                   </label>
@@ -448,7 +448,7 @@ export function PatientsPage() {
                   value={progressNote}
                   onChange={(e) => setProgressNote(e.target.value)}
                   placeholder="Clinical rounding note..."
-                  className="mt-3 w-full rounded-xl bg-[#F7F8FC] px-3 py-2 text-xs"
+                  className="mt-3 w-full rounded-xl bg-[#F5F5F7] px-3 py-2 text-xs"
                 />
                 <Button
                   size="sm"
@@ -463,14 +463,14 @@ export function PatientsPage() {
 
             {selectedPatient.active_admission_id && hasPermission('discharge:assess') && (
               <Card className="p-4">
-                <p className="text-sm font-semibold text-[#0F172A]">Discharge Readiness Assessment</p>
+                <p className="text-sm font-semibold text-[#111111]">Discharge Readiness Assessment</p>
                 <div className="mt-3 grid grid-cols-2 gap-3 text-xs">
                   <div>
-                    <label className="font-medium text-[#64748B]">Readiness Status</label>
+                    <label className="font-medium text-[#71717A]">Readiness Status</label>
                     <select
                       value={readinessStatus}
                       onChange={(e) => setReadinessStatus(e.target.value)}
-                      className="mt-1 w-full rounded-xl bg-[#F7F8FC] px-3 py-2"
+                      className="mt-1 w-full rounded-xl bg-[#F5F5F7] px-3 py-2"
                     >
                       <option value="Not Ready">Not Ready</option>
                       <option value="In Review">In Review</option>
@@ -478,14 +478,14 @@ export function PatientsPage() {
                     </select>
                   </div>
                   <div>
-                    <label className="font-medium text-[#64748B]">Readiness Score (1-10)</label>
+                    <label className="font-medium text-[#71717A]">Readiness Score (1-10)</label>
                     <input
                       type="number"
                       min={1}
                       max={10}
                       value={readinessScore}
                       onChange={(e) => setReadinessScore(Number(e.target.value))}
-                      className="mt-1 w-full rounded-xl bg-[#F7F8FC] px-3 py-2"
+                      className="mt-1 w-full rounded-xl bg-[#F5F5F7] px-3 py-2"
                     />
                   </div>
                 </div>
@@ -507,42 +507,42 @@ export function PatientsPage() {
       <Modal open={registerOpen} onClose={() => setRegisterOpen(false)} title="Register Synthetic Patient & Admit">
         <form onSubmit={handleSubmit((vals) => registerMutation.mutate(vals))} className="space-y-3.5 text-sm">
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Synthetic Patient Label</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Synthetic Patient Label</label>
             <input
               {...register('full_name')}
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
             />
-            {errors.full_name && <p className="mt-1 text-xs text-[#E11D48]">{errors.full_name.message}</p>}
+            {errors.full_name && <p className="mt-1 text-xs text-[#DC2626]">{errors.full_name.message}</p>}
           </div>
           <div className="grid grid-cols-3 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Age</label>
-              <input type="number" {...register('age')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5" />
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Age</label>
+              <input type="number" {...register('age')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5" />
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Gender</label>
-              <select {...register('gender')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Gender</label>
+              <select {...register('gender')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5">
                 <option value="Female">Female</option>
                 <option value="Male">Male</option>
                 <option value="Other">Other</option>
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Severity (1-5)</label>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Severity (1-5)</label>
               <input
                 type="number"
                 min={1}
                 max={5}
                 {...register('severity_score')}
-                className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+                className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Department</label>
-              <select {...register('department_id')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Department</label>
+              <select {...register('department_id')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5">
                 <option value="">Select department</option>
                 {departments.map((d) => (
                   <option key={d.id} value={d.id}>
@@ -552,8 +552,8 @@ export function PatientsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Admission Type</label>
-              <select {...register('admission_type')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Admission Type</label>
+              <select {...register('admission_type')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5">
                 <option value="Emergency">Emergency</option>
                 <option value="Urgent">Urgent</option>
                 <option value="Elective">Elective</option>
@@ -563,18 +563,18 @@ export function PatientsPage() {
           </div>
 
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Primary Diagnosis</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Primary Diagnosis</label>
             <input
               {...register('primary_diagnosis')}
               placeholder="e.g. Post-operative cardiac observation"
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Treatment Category</label>
-              <select {...register('treatment_category')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Treatment Category</label>
+              <select {...register('treatment_category')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5">
                 <option value="Medical">Medical</option>
                 <option value="Surgical">Surgical</option>
                 <option value="Observation">Observation</option>
@@ -583,8 +583,8 @@ export function PatientsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Assign Available Bed</label>
-              <select {...register('bed_id')} className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5">
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Assign Available Bed</label>
+              <select {...register('bed_id')} className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5">
                 <option value="">No bed assigned yet</option>
                 {availableBeds.map((b) => (
                   <option key={b.id} value={b.id}>
@@ -608,13 +608,13 @@ export function PatientsPage() {
 
       <Modal open={transferOpen} onClose={() => setTransferOpen(false)} title="Transfer Patient to Another Bed">
         <div className="space-y-4 text-sm">
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#71717A]">
             Select an available target bed. The patient&apos;s current bed will automatically move to Awaiting Cleaning.
           </p>
           <select
             value={targetBedId}
             onChange={(e) => setTargetBedId(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           >
             <option value="">Select available bed...</option>
             {availableBeds.map((b) => (

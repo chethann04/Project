@@ -36,46 +36,46 @@ export function getBedStatusStyle(status: string): {
     case 'Available':
     case 'Ready for Assignment':
       return {
-        badge: 'bg-[#ECFDF5] text-[#047857] border-[#A7F3D0]',
-        cardAccent: 'ring-1 ring-[#A7F3D0]/80',
-        dot: 'bg-[#10B981]',
+        badge: 'bg-[#F4FBF7] text-[#14532D] border-[#D1FAE5]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#16A34A]',
       }
     case 'Occupied':
       return {
-        badge: 'bg-[#EEF2FF] text-[#3730A3] border-[#C7D2FE]',
-        cardAccent: 'ring-1 ring-[#C7D2FE]/90',
-        dot: 'bg-[#4F46E5]',
+        badge: 'bg-[#111111] text-white border-[#111111]',
+        cardAccent: 'ring-1 ring-black/[0.08]',
+        dot: 'bg-white',
       }
     case 'Discharge Pending':
       return {
-        badge: 'bg-[#FFFBEB] text-[#B45309] border-[#FDE68A]',
-        cardAccent: 'ring-1 ring-[#FDE68A]/90',
-        dot: 'bg-[#F59E0B]',
+        badge: 'bg-[#FFFBEB] text-[#92400E] border-[#FDE68A]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#D97706]',
       }
     case 'Awaiting Cleaning':
     case 'Cleaning in Progress':
       return {
-        badge: 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]',
-        cardAccent: 'ring-1 ring-[#FED7AA]/90',
-        dot: 'bg-[#F97316]',
+        badge: 'bg-[#FFF7ED] text-[#9A3412] border-[#FED7AA]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#EA580C]',
       }
     case 'Under Maintenance':
       return {
-        badge: 'bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]',
-        cardAccent: 'ring-1 ring-[#FECDD3]/90',
-        dot: 'bg-[#F43F5E]',
+        badge: 'bg-[#FEF2F2] text-[#991B1B] border-[#FECACA]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#DC2626]',
       }
     case 'Reserved':
       return {
-        badge: 'bg-[#ECFEFF] text-[#0E7490] border-[#A5F3FC]',
-        cardAccent: 'ring-1 ring-[#A5F3FC]/90',
-        dot: 'bg-[#06B6D4]',
+        badge: 'bg-[#F4F4F5] text-[#27272A] border-[#E4E4E7]',
+        cardAccent: 'ring-1 ring-black/[0.06]',
+        dot: 'bg-[#52525B]',
       }
     default:
       return {
-        badge: 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]',
-        cardAccent: 'ring-1 ring-[#E2E8F0]',
-        dot: 'bg-[#94A3B8]',
+        badge: 'bg-[#F4F4F5] text-[#3F3F46] border-[#E4E4E7]',
+        cardAccent: 'ring-1 ring-black/[0.05]',
+        dot: 'bg-[#71717A]',
       }
   }
 }
@@ -83,12 +83,12 @@ export function getBedStatusStyle(status: string): {
 export function getPriorityBadge(priority: string): string {
   switch (priority) {
     case 'Emergency':
-      return 'bg-[#FFF1F2] text-[#BE123C] border-[#FECDD3]'
+      return 'bg-[#111111] text-white border-[#111111]'
     case 'Urgent':
-      return 'bg-[#FFF7ED] text-[#C2410C] border-[#FED7AA]'
+      return 'bg-[#27272A] text-white border-[#27272A]'
     case 'Standard':
-      return 'bg-[#EEF2FF] text-[#3730A3] border-[#C7D2FE]'
+      return 'bg-[#F4F4F5] text-[#18181B] border-[#E4E4E7]'
     default:
-      return 'bg-[#F1F5F9] text-[#475569] border-[#E2E8F0]'
+      return 'bg-white text-[#52525B] border-[#E4E4E7]'
   }
 }

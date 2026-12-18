@@ -7,12 +7,13 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from fastapi import FastAPI
+from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from sqlalchemy import inspect
+from sqlalchemy import inspect, text
+from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.core.database import Base, engine
+from app.core.database import Base, engine, get_db
 from app.api.routes import (
     admissions,
     analytics,
@@ -78,9 +79,12 @@ app.include_router(notifications.router, prefix=API_PREFIX)
 
 
 @app.get("/api/health", tags=["Health"])
-def health_check():
+def health_check(db: Session = Depends(get_db)):
+    db.execute(text("SELECT 1"))
     return {
         "status": "healthy",
         "service": settings.APP_NAME,
         "environment": settings.ENVIRONMENT,
+        "database": "sqlite" if settings.is_sqlite else "neon_postgres",
+        "neon_branch": settings.NEON_BRANCH,
     }

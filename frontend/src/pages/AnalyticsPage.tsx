@@ -119,7 +119,7 @@ export function AnalyticsPage() {
           <select
             value={deptId}
             onChange={(e) => setDeptId(e.target.value)}
-            className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A]"
+            className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111]"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -131,7 +131,7 @@ export function AnalyticsPage() {
           <select
             value={days}
             onChange={(e) => setDays(Number(e.target.value))}
-            className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A]"
+            className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111]"
           >
             <option value={7}>Last 7 Days</option>
             <option value={30}>Last 30 Days</option>
@@ -153,14 +153,14 @@ export function AnalyticsPage() {
         <KpiCard delayMs={0} title="Occupancy Rate" value={`${occ.summary.overall_occupancy_pct}%`} icon={<Activity className="h-5 w-5" />} />
         <KpiCard delayMs={45} title="Avg Length of Stay" value={`${occ.summary.avg_length_of_stay_hours}h`} icon={<Clock className="h-5 w-5" />} />
         <KpiCard delayMs={90} title="Bed Turnover Rate" value={`${occ.summary.bed_turnover_rate}x`} subtitle="Discharges / Bed" icon={<TrendingUp className="h-5 w-5" />} />
-        <KpiCard delayMs={135} title="Avg Cleaning Time" value={`${occ.summary.avg_cleaning_minutes}m`} icon={<Clock className="h-5 w-5" />} accentClass="bg-[#FFF7ED] text-[#C2410C]" />
+        <KpiCard delayMs={135} title="Avg Cleaning Time" value={`${occ.summary.avg_cleaning_minutes}m`} icon={<Clock className="h-5 w-5" />} accentClass="bg-[#FFF7ED] text-[#9A3412]" />
         <KpiCard
           delayMs={180}
           title="Observed Pred. MAE"
           value={perf?.live_observed_mae_hours !== null && perf?.live_observed_mae_hours !== undefined ? `${perf.live_observed_mae_hours}h` : '-'}
           subtitle={`${perf?.observed_samples ?? 0} completed cases`}
           icon={<Activity className="h-5 w-5" />}
-          accentClass="bg-[#ECFEFF] text-[#0891B2]"
+          accentClass="bg-[#F4F4F5] text-[#111111]"
         />
       </div>
 
@@ -170,13 +170,13 @@ export function AnalyticsPage() {
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={occ.daily_trends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                <XAxis dataKey="date" tick={{ fontSize: 10, fill: '#71717A' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Line type="monotone" dataKey="occupancy_pct" name="Occupancy %" stroke="#4F46E5" strokeWidth={2.5} />
-                <Line type="monotone" dataKey="discharges" name="Discharges" stroke="#0891B2" strokeWidth={2} />
+                <Line type="monotone" dataKey="occupancy_pct" name="Occupancy %" stroke="#18181B" strokeWidth={2.5} />
+                <Line type="monotone" dataKey="discharges" name="Discharges" stroke="#16A34A" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -187,11 +187,11 @@ export function AnalyticsPage() {
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={turnover?.peak_admission_periods || []}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="hour" tick={{ fontSize: 10, fill: '#64748B' }} interval={2} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                <XAxis dataKey="hour" tick={{ fontSize: 10, fill: '#71717A' }} interval={2} />
+                <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
-                <Bar dataKey="admissions" name="Admissions" fill="#0891B2" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="admissions" name="Admissions" fill="#18181B" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -202,12 +202,12 @@ export function AnalyticsPage() {
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-sm font-semibold tracking-tight">Predicted vs Actual Discharge Timestamp Comparison</h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#71717A]">
               Completed synthetic/historical discharges evaluated against model predictions for continuous calibration
             </p>
           </div>
           {perf?.active_discharge_model && (
-            <div className="rounded-full bg-[#F7F8FC] px-3.5 py-1.5 text-xs text-[#334155]">
+            <div className="rounded-full bg-[#F5F5F7] px-3.5 py-1.5 text-xs text-[#52525B]">
               Active Model: <strong>{perf.active_discharge_model.algorithm}</strong> ({perf.active_discharge_model.version_tag}) - Val MAE: {perf.active_discharge_model.mae_hours}h - R2: {perf.active_discharge_model.r2_score}
             </div>
           )}
@@ -215,7 +215,7 @@ export function AnalyticsPage() {
 
         <table className="mt-4 w-full text-left text-xs">
           <thead>
-            <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+            <tr className="border-b border-black/[0.06] text-[#71717A]">
               <th className="py-2 pr-3">Patient MRN</th>
               <th className="py-2 pr-3">Department</th>
               <th className="py-2 pr-3">Predicted Discharge</th>
@@ -223,7 +223,7 @@ export function AnalyticsPage() {
               <th className="py-2">Variance (Hours)</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#F1F5F9]">
+          <tbody className="divide-y divide-black/[0.05]">
             {(perf?.predicted_vs_actual || []).slice(0, 12).map((row, i) => (
               <tr key={`${row.mrn}-${i}`}>
                 <td className="py-2.5 pr-3 font-mono font-semibold">{row.mrn}</td>
@@ -231,7 +231,7 @@ export function AnalyticsPage() {
                 <td className="py-2.5 pr-3 tabular-nums">{formatDateTime(row.predicted_discharge_at)}</td>
                 <td className="py-2.5 pr-3 tabular-nums">{formatDateTime(row.actual_discharge_at)}</td>
                 <td className="py-2.5 font-mono">
-                  <span className={row.abs_error_hours <= 4 ? 'font-semibold text-[#047857]' : 'font-semibold text-[#C2410C]'}>
+                  <span className={row.abs_error_hours <= 4 ? 'font-semibold text-[#14532D]' : 'font-semibold text-[#9A3412]'}>
                     {row.variance_hours > 0 ? `+${row.variance_hours}h` : `${row.variance_hours}h`}
                   </span>
                 </td>

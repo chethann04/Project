@@ -184,7 +184,7 @@ export function PredictionsPage() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex flex-wrap rounded-full bg-[#EFF2F9] p-1">
+        <div className="inline-flex flex-wrap rounded-full bg-[#E4E4E7]/80 p-1">
           {[
             { id: 'forecast', label: 'Availability Forecast (6h-7d)' },
             { id: 'patients', label: 'Patient Turnover' },
@@ -195,8 +195,8 @@ export function PredictionsPage() {
               onClick={() => setTab(t.id as typeof tab)}
               className={`rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
                 tab === t.id
-                  ? 'bg-white text-[#4F46E5] shadow-xs'
-                  : 'text-[#64748B] hover:text-[#0F172A]'
+                  ? 'bg-white text-[#111111] shadow-xs'
+                  : 'text-[#71717A] hover:text-[#111111]'
               }`}
             >
               {t.label}
@@ -211,7 +211,7 @@ export function PredictionsPage() {
               setDeptId(e.target.value)
               setWardId('')
             }}
-            className="rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs"
+            className="rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-xs"
           >
             <option value="">All Departments</option>
             {departments.map((d) => (
@@ -225,7 +225,7 @@ export function PredictionsPage() {
               <select
                 value={wardId}
                 onChange={(e) => setWardId(e.target.value)}
-                className="rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs"
+                className="rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-xs"
               >
                 <option value="">All Wards</option>
                 {wards.map((w) => (
@@ -237,7 +237,7 @@ export function PredictionsPage() {
               <select
                 value={bedCat}
                 onChange={(e) => setBedCat(e.target.value)}
-                className="rounded-full border border-[#E2E8F0] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#0F172A] shadow-xs"
+                className="rounded-full border border-black/[0.08] bg-white px-3.5 py-1.5 text-xs font-semibold text-[#111111] shadow-xs"
               >
                 <option value="">All Categories</option>
                 {['Standard', 'Telemetry', 'ICU', 'Isolation', 'Pediatric'].map((c) => (
@@ -251,8 +251,8 @@ export function PredictionsPage() {
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 rounded-[20px] border border-[#C7D2FE] bg-[#EEF2FF] px-4 py-3 text-xs text-[#3730A3]">
-        <ShieldAlert className="h-4 w-4 shrink-0 text-[#4F46E5]" />
+      <div className="flex items-center gap-2.5 rounded-[20px] border border-black/[0.08] bg-white px-4 py-3 text-xs text-[#3F3F46]">
+        <ShieldAlert className="h-4 w-4 shrink-0 text-[#111111]" />
         <span>
           <strong>Clinical Authority Notice:</strong> Predictions are operational capacity estimates calibrated on synthetic demonstration data. They never trigger automatic patient discharges or override clinical triage.
         </span>
@@ -269,29 +269,29 @@ export function PredictionsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {forecast.windows.map((w, idx) => (
                   <Card key={w.window} style={{ animationDelay: `${idx * 55}ms` }} className="p-4">
-                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#4F46E5]">
+                    <div className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
                       {w.window}
                     </div>
                     <div className="mt-2 flex items-baseline justify-between">
                       <div>
-                        <div className="text-[28px] font-semibold tabular-nums text-[#047857]">
+                        <div className="text-[28px] font-semibold tabular-nums text-[#111111]">
                           {w.expected_available_beds}
                         </div>
-                        <div className="text-[11px] text-[#64748B]">Expected Available</div>
+                        <div className="text-[11px] text-[#71717A]">Expected Available</div>
                       </div>
                       <div className="text-right">
                         <div className="text-sm font-semibold tabular-nums">{w.predicted_occupancy_pct}%</div>
-                        <div className="text-[11px] text-[#64748B]">Occupancy</div>
+                        <div className="text-[11px] text-[#71717A]">Occupancy</div>
                       </div>
                     </div>
-                    <div className="mt-3 space-y-1 border-t border-[#F1F5F9] pt-2.5 text-[11px] text-[#64748B]">
+                    <div className="mt-3 space-y-1 border-t border-black/[0.05] pt-2.5 text-[11px] text-[#71717A]">
                       <div className="flex justify-between">
                         <span>Expected Discharges:</span>
-                        <strong className="text-[#0F172A]">{w.expected_discharges}</strong>
+                        <strong className="text-[#111111]">{w.expected_discharges}</strong>
                       </div>
                       <div className="flex justify-between">
                         <span>Expected Admissions:</span>
-                        <strong className="text-[#0F172A]">{w.expected_new_admissions}</strong>
+                        <strong className="text-[#111111]">{w.expected_new_admissions}</strong>
                       </div>
                     </div>
                   </Card>
@@ -304,13 +304,13 @@ export function PredictionsPage() {
                   <div className="mt-4 h-72">
                     <ResponsiveContainer width="100%" height="100%">
                       <LineChart data={forecast.windows}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="window" tick={{ fontSize: 11, fill: '#64748B' }} />
-                        <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                        <XAxis dataKey="window" tick={{ fontSize: 11, fill: '#71717A' }} />
+                        <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Line type="monotone" dataKey="expected_available_beds" name="Available Beds" stroke="#10B981" strokeWidth={2.5} />
-                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#4F46E5" strokeWidth={2.5} />
+                        <Line type="monotone" dataKey="expected_available_beds" name="Available Beds" stroke="#16A34A" strokeWidth={2.5} />
+                        <Line type="monotone" dataKey="expected_occupied_beds" name="Occupied Beds" stroke="#18181B" strokeWidth={2.5} />
                       </LineChart>
                     </ResponsiveContainer>
                   </div>
@@ -321,13 +321,13 @@ export function PredictionsPage() {
                   <div className="mt-4 h-72">
                     <ResponsiveContainer width="100%" height="100%">
                       <BarChart data={forecast.windows}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                        <XAxis dataKey="window" tick={{ fontSize: 11, fill: '#64748B' }} />
-                        <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                        <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                        <XAxis dataKey="window" tick={{ fontSize: 11, fill: '#71717A' }} />
+                        <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                         <Tooltip />
                         <Legend wrapperStyle={{ fontSize: 12 }} />
-                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#0891B2" radius={[6, 6, 0, 0]} />
-                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#F97316" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_discharges" name="Expected Discharges" fill="#18181B" radius={[6, 6, 0, 0]} />
+                        <Bar dataKey="expected_new_admissions" name="Expected Admissions" fill="#A1A1AA" radius={[6, 6, 0, 0]} />
                       </BarChart>
                     </ResponsiveContainer>
                   </div>
@@ -338,7 +338,7 @@ export function PredictionsPage() {
                 <h3 className="text-sm font-semibold tracking-tight">Department-Wise Demand & Bottleneck Risk (24h Outlook)</h3>
                 <table className="mt-3 w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                    <tr className="border-b border-black/[0.06] text-[#71717A]">
                       <th className="py-2 pr-3">Department</th>
                       <th className="py-2 pr-3">Total / Occ / Open</th>
                       <th className="py-2 pr-3">Cleaning / Maint</th>
@@ -347,26 +347,26 @@ export function PredictionsPage() {
                       <th className="py-2">Shortage Risk</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F1F5F9]">
+                  <tbody className="divide-y divide-black/[0.05]">
                     {forecast.department_demand.map((d) => (
                       <tr key={d.department_id}>
-                        <td className="py-3 pr-3 font-semibold text-[#0F172A]">{d.department_name}</td>
+                        <td className="py-3 pr-3 font-semibold text-[#111111]">{d.department_name}</td>
                         <td className="py-3 pr-3 tabular-nums">
-                          {d.total_beds} / {d.occupied_beds} / <span className="font-semibold text-[#047857]">{d.available_beds}</span> ({d.occupancy_pct}%)
+                          {d.total_beds} / {d.occupied_beds} / <span className="font-semibold text-[#14532D]">{d.available_beds}</span> ({d.occupancy_pct}%)
                         </td>
                         <td className="py-3 pr-3">
                           {d.cleaning_beds} clean / {d.maintenance_beds} maint
                         </td>
                         <td className="py-3 pr-3 tabular-nums">{d.waiting_requests}</td>
-                        <td className="py-3 pr-3 font-semibold tabular-nums text-[#0891B2]">+{d.expected_ready_24h}</td>
+                        <td className="py-3 pr-3 font-semibold tabular-nums text-[#111111]">+{d.expected_ready_24h}</td>
                         <td className="py-3">
                           <Badge
                             className={
                               d.shortage_risk === 'High'
-                                ? 'border-[#FECDD3] bg-[#FFF1F2] text-[#BE123C]'
+                                ? 'border-[#111111] bg-[#111111] text-white'
                                 : d.shortage_risk === 'Moderate'
-                                  ? 'border-[#FED7AA] bg-[#FFF7ED] text-[#C2410C]'
-                                  : 'border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]'
+                                  ? 'border-[#E4E4E7] bg-[#F4F4F5] text-[#27272A]'
+                                  : 'border-[#D1FAE5] bg-[#F4FBF7] text-[#14532D]'
                             }
                           >
                             {d.shortage_risk}
@@ -393,7 +393,7 @@ export function PredictionsPage() {
             ) : (
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                  <tr className="border-b border-black/[0.06] text-[#71717A]">
                     <th className="py-2 pr-3">Patient</th>
                     <th className="py-2 pr-3">Bed / Dept</th>
                     <th className="py-2 pr-3">Discharge Est.</th>
@@ -402,26 +402,26 @@ export function PredictionsPage() {
                     <th className="py-2">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9]">
+                <tbody className="divide-y divide-black/[0.05]">
                   {predictions.map((p) => (
                     <tr
                       key={p.id}
                       onClick={() => setSelectedPred(p)}
-                      className={`cursor-pointer transition-colors hover:bg-[#EEF2FF]/60 ${
-                        selectedPred?.id === p.id ? 'bg-[#EEF2FF]' : ''
+                      className={`cursor-pointer transition-colors hover:bg-[#F5F5F7] ${
+                        selectedPred?.id === p.id ? 'bg-[#F5F5F7]' : ''
                       }`}
                     >
                       <td className="py-3 pr-3">
-                        <div className="font-semibold text-[#0F172A]">{p.patient_name}</div>
-                        <div className="text-[11px] text-[#64748B]">{p.mrn}</div>
+                        <div className="font-semibold text-[#111111]">{p.patient_name}</div>
+                        <div className="text-[11px] text-[#71717A]">{p.mrn}</div>
                       </td>
                       <td className="py-3 pr-3">
-                        <span className="font-mono font-semibold text-[#4F46E5]">{p.bed_code || '-'}</span>
-                        <div className="text-[11px] text-[#64748B]">{p.department_name}</div>
+                        <span className="font-mono font-semibold text-[#111111]">{p.bed_code || '-'}</span>
+                        <div className="text-[11px] text-[#71717A]">{p.department_name}</div>
                       </td>
                       <td className="py-3 pr-3 tabular-nums">{formatDateTime(p.predicted_discharge_at)}</td>
-                      <td className="py-3 pr-3 font-medium text-[#C2410C]">{p.predicted_cleaning_minutes}m</td>
-                      <td className="py-3 pr-3 font-semibold tabular-nums text-[#0891B2]">
+                      <td className="py-3 pr-3 font-medium text-[#52525B]">{p.predicted_cleaning_minutes}m</td>
+                      <td className="py-3 pr-3 font-semibold tabular-nums text-[#111111]">
                         {formatDateTime(p.predicted_bed_ready_at)}
                       </td>
                       <td className="py-3">
@@ -473,7 +473,7 @@ export function PredictionsPage() {
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
                   <h3 className="text-sm font-semibold">Admin ML Dataset & Retraining Pipeline</h3>
-                  <p className="text-xs text-[#64748B]">
+                  <p className="text-xs text-[#71717A]">
                     Upload de-identified historical CSVs or retrain on synthetic + observed hospital outcomes using chronological validation.
                   </p>
                 </div>
@@ -481,12 +481,12 @@ export function PredictionsPage() {
                   <select
                     value={uploadType}
                     onChange={(e) => setUploadType(e.target.value as 'admissions' | 'cleaning')}
-                    className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold"
+                    className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold"
                   >
                     <option value="admissions">Admissions CSV</option>
                     <option value="cleaning">Cleaning CSV</option>
                   </select>
-                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold shadow-xs hover:bg-[#F8FAFC]">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-xs font-semibold shadow-xs hover:bg-[#F5F5F7]">
                     <Upload className="h-3.5 w-3.5" /> Upload CSV
                     <input type="file" accept=".csv" className="hidden" onChange={handleCsvUpload} />
                   </label>
@@ -506,23 +506,23 @@ export function PredictionsPage() {
                 {models.map((m) => (
                   <div
                     key={m.id}
-                    className="flex items-center justify-between rounded-2xl bg-[#F7F8FC] p-3.5 text-xs"
+                    className="flex items-center justify-between rounded-2xl bg-[#F5F5F7] p-3.5 text-xs"
                   >
                     <div>
                       <div className="flex items-center gap-2 font-semibold">
-                        <BrainCircuit className="h-4 w-4 text-[#4F46E5]" />
+                        <BrainCircuit className="h-4 w-4 text-[#111111]" />
                         {m.version_tag}
                         {m.is_active && (
-                          <Badge className="border-[#A7F3D0] bg-[#ECFDF5] text-[#047857]">Active</Badge>
+                          <Badge className="border-[#111111] bg-[#111111] text-white">Active</Badge>
                         )}
                       </div>
-                      <div className="mt-1 text-[#64748B]">
+                      <div className="mt-1 text-[#71717A]">
                         {m.algorithm} - {m.model_type} - {m.training_records_count} records
                       </div>
                     </div>
                     <div className="text-right font-mono">
                       <div className="font-semibold">MAE: {m.mae_hours ?? '-'}h</div>
-                      <div className="text-[#64748B]">R2: {m.r2_score ?? '-'}</div>
+                      <div className="text-[#71717A]">R2: {m.r2_score ?? '-'}</div>
                     </div>
                   </div>
                 ))}
@@ -532,17 +532,17 @@ export function PredictionsPage() {
             {activeDischargeModel?.metrics_json?.comparison && (
               <Card className="p-5">
                 <h3 className="text-sm font-semibold">Model Validation Comparison (Discharge Duration)</h3>
-                <p className="text-xs text-[#64748B]">Chronological 80/20 holdout evaluation</p>
+                <p className="text-xs text-[#71717A]">Chronological 80/20 holdout evaluation</p>
                 <table className="mt-3 w-full text-left text-xs">
                   <thead>
-                    <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                    <tr className="border-b border-black/[0.06] text-[#71717A]">
                       <th className="py-2 pr-3">Algorithm</th>
                       <th className="py-2 pr-3">MAE (h)</th>
                       <th className="py-2 pr-3">RMSE (h)</th>
                       <th className="py-2">R2</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-[#F1F5F9]">
+                  <tbody className="divide-y divide-black/[0.05]">
                     {activeDischargeModel.metrics_json.comparison.map((c) => (
                       <tr key={c.algorithm}>
                         <td className="py-2.5 pr-3 font-medium">{c.algorithm}</td>

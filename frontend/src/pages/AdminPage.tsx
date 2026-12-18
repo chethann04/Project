@@ -87,8 +87,8 @@ export function AdminPage() {
             onClick={() => setTab(t.id as typeof tab)}
             className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold transition-all ${
               tab === t.id
-                ? 'bg-white text-[#4F46E5] shadow-xs'
-                : 'text-[#64748B] hover:text-[#0F172A]'
+                ? 'bg-white text-[#111111] shadow-xs'
+                : 'text-[#71717A] hover:text-[#111111]'
             }`}
           >
             {t.icon} {t.label}
@@ -107,7 +107,7 @@ export function AdminPage() {
           <div className="mt-4 overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
-                <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                <tr className="border-b border-black/[0.06] text-[#71717A]">
                   <th className="py-2 pr-3">Name</th>
                   <th className="py-2 pr-3">Email</th>
                   <th className="py-2 pr-3">Role</th>
@@ -115,16 +115,16 @@ export function AdminPage() {
                   <th className="py-2">Last Login</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#F1F5F9]">
+              <tbody className="divide-y divide-black/[0.05]">
                 {users.map((u) => (
                   <tr key={u.id}>
-                    <td className="py-3 pr-3 font-semibold text-[#0F172A]">{u.full_name}</td>
-                    <td className="py-3 pr-3 text-[#475569]">{u.email}</td>
+                    <td className="py-3 pr-3 font-semibold text-[#111111]">{u.full_name}</td>
+                    <td className="py-3 pr-3 text-[#52525B]">{u.email}</td>
                     <td className="py-3 pr-3">
-                      <Badge className="border-[#C7D2FE] bg-[#EEF2FF] text-[#3730A3]">{u.role_display_name}</Badge>
+                      <Badge className="border-[#E4E4E7] bg-[#F4F4F5] text-[#111111]">{u.role_display_name}</Badge>
                     </td>
                     <td className="py-3 pr-3">{u.is_active ? 'Active' : 'Disabled'}</td>
-                    <td className="py-3 tabular-nums text-[#64748B]">{formatDateTime(u.last_login_at)}</td>
+                    <td className="py-3 tabular-nums text-[#71717A]">{formatDateTime(u.last_login_at)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -146,13 +146,13 @@ export function AdminPage() {
               <div
                 key={d.id}
                 style={{ animationDelay: `${idx * 45}ms` }}
-                className="animate-ios-enter rounded-2xl bg-[#F7F8FC] p-4 text-xs"
+                className="animate-ios-enter rounded-2xl bg-[#F5F5F7] p-4 text-xs"
               >
-                <div className="flex items-center justify-between font-semibold text-[#0F172A]">
+                <div className="flex items-center justify-between font-semibold text-[#111111]">
                   <span>{d.name}</span>
-                  <span className="font-mono text-[#4F46E5]">{d.code}</span>
+                  <span className="font-mono text-[#111111]">{d.code}</span>
                 </div>
-                <div className="mt-1 text-[#64748B]">
+                <div className="mt-1 text-[#71717A]">
                   {d.floor || 'Main Building'} - Avg Clean: {d.avg_cleaning_minutes}m
                 </div>
               </div>
@@ -166,19 +166,19 @@ export function AdminPage() {
           <h3 className="text-sm font-semibold tracking-tight">Recent Security & Operational Audit Trail</h3>
           <table className="mt-3 w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+              <tr className="border-b border-black/[0.06] text-[#71717A]">
                 <th className="py-2 pr-3">Timestamp (UTC)</th>
                 <th className="py-2 pr-3">Actor</th>
                 <th className="py-2 pr-3">Action</th>
                 <th className="py-2">Entity</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-black/[0.05]">
               {auditLogs.map((l) => (
                 <tr key={l.id}>
-                  <td className="py-2.5 pr-3 tabular-nums text-[#64748B]">{formatDateTime(l.created_at)}</td>
+                  <td className="py-2.5 pr-3 tabular-nums text-[#71717A]">{formatDateTime(l.created_at)}</td>
                   <td className="py-2.5 pr-3">{l.user_email || 'System'}</td>
-                  <td className="py-2.5 pr-3 font-mono font-semibold text-[#4F46E5]">{l.action}</td>
+                  <td className="py-2.5 pr-3 font-mono font-semibold text-[#111111]">{l.action}</td>
                   <td className="py-2.5">
                     {l.entity_type} {l.entity_id ? `#${l.entity_id}` : ''}
                   </td>
@@ -202,7 +202,7 @@ export function AdminPage() {
             placeholder="Full Name"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <input
             required
@@ -210,7 +210,7 @@ export function AdminPage() {
             placeholder="Email"
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <input
             required
@@ -218,12 +218,12 @@ export function AdminPage() {
             placeholder="Initial Password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <select
             value={roleName}
             onChange={(e) => setRoleName(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           >
             <option value="admin">Hospital Administrator</option>
             <option value="doctor">Physician / Doctor</option>
@@ -253,20 +253,20 @@ export function AdminPage() {
             placeholder="Code (e.g. NEUR)"
             value={deptCode}
             onChange={(e) => setDeptCode(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <input
             required
             placeholder="Department Name (e.g. Neurology)"
             value={deptName}
             onChange={(e) => setDeptName(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <input
             placeholder="Floor"
             value={deptFloor}
             onChange={(e) => setDeptFloor(e.target.value)}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <input
             type="number"
@@ -274,7 +274,7 @@ export function AdminPage() {
             max={180}
             value={avgClean}
             onChange={(e) => setAvgClean(Number(e.target.value))}
-            className="w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+            className="w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
           />
           <div className="flex justify-end gap-2">
             <Button type="button" variant="outline" onClick={() => setAddDeptOpen(false)}>

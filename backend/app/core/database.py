@@ -2,24 +2,34 @@ from contextlib import contextmanager
 from typing import Generator
 from sqlalchemy import create_engine, event
 from sqlalchemy.orm import DeclarativeBase, Session, sessionmaker
-from app.core.config import get_settings
+from app.core.config import get_settings, resolve_postgres_connect_args
 
 settings = get_settings()
-
-connect_args = {"check_same_thread": False} if settings.is_sqlite else {}
-engine = create_engine(
-    settings.DATABASE_URL,
-    connect_args=connect_args,
-    pool_pre_ping=not settings.is_sqlite,
-    future=True,
-)
+db_url = settings.sqlalchemy_database_url
 
 if settings.is_sqlite:
+    engine = create_engine(
+        db_url,
+        connect_args={"check_same_thread": False},
+        future=True,
+    )
+
     @event.listens_for(engine, "connect")
     def _set_sqlite_pragma(dbapi_connection, _connection_record):
         cursor = dbapi_connection.cursor()
         cursor.execute("PRAGMA foreign_keys=ON")
         cursor.close()
+else:
+    # Neon Lakebase Postgres pooled configuration (handles scale-to-zero & PgBouncer cleanly)
+    engine = create_engine(
+        db_url,
+        connect_args=resolve_postgres_connect_args(db_url),
+        pool_pre_ping=True,
+        pool_recycle=300,
+        pool_size=5,
+        max_overflow=10,
+        future=True,
+    )
 
 
 SessionLocal = sessionmaker(autocommit=False, autoflush=False, bind=engine, future=True)

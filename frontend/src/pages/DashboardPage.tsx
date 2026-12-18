@@ -149,17 +149,17 @@ export function DashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-base font-semibold tracking-tight text-[#0F172A]">
+          <h2 className="text-base font-semibold tracking-tight text-[#111111]">
             {data.hospital_name} - Live Operations
           </h2>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#71717A]">
             Real-time bed capacity paired with AI turnover predictions (planning estimates only).
           </p>
         </div>
         <select
           value={selectedDept}
           onChange={(e) => setSelectedDept(e.target.value)}
-          className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2 text-xs font-semibold text-[#0F172A] shadow-xs focus:border-[#4F46E5] focus:outline-none"
+          className="rounded-full border border-black/[0.08] bg-white px-4 py-2 text-xs font-semibold text-[#111111] shadow-xs focus:border-[#111111] focus:outline-none"
           aria-label="Filter dashboard by department"
         >
           <option value="">All Departments</option>
@@ -177,9 +177,9 @@ export function DashboardPage() {
             <div
               key={alert.department_id}
               style={{ animationDelay: `${idx * 60}ms` }}
-              className="animate-ios-enter flex items-center gap-3 rounded-[20px] border border-[#FED7AA] bg-[#FFF7ED] px-4 py-3 text-sm text-[#C2410C]"
+              className="animate-ios-enter flex items-center gap-3 rounded-[20px] border border-black/[0.08] bg-white px-4 py-3 text-sm text-[#111111] shadow-xs"
             >
-              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-[#F97316]">
+              <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#111111] text-white">
                 <AlertTriangle className="h-4 w-4" />
               </div>
               <div className="text-xs">
@@ -190,7 +190,6 @@ export function DashboardPage() {
         </div>
       )}
 
-      {/* Staggered KPI Arrival Grid */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <KpiCard
           delayMs={0}
@@ -198,7 +197,7 @@ export function DashboardPage() {
           value={kpis.total_beds}
           subtitle={`${kpis.reserved_beds} reserved`}
           icon={<BedDouble className="h-5 w-5" />}
-          accentClass="bg-[#F1F5F9] text-[#475569]"
+          accentClass="bg-[#F4F4F5] text-[#111111]"
         />
         <KpiCard
           delayMs={45}
@@ -206,7 +205,7 @@ export function DashboardPage() {
           value={kpis.occupied_beds}
           subtitle={`${kpis.discharge_pending_beds} discharge pending`}
           icon={<Activity className="h-5 w-5" />}
-          accentClass="bg-[#EEF2FF] text-[#4F46E5]"
+          accentClass="bg-[#111111] text-white"
         />
         <KpiCard
           delayMs={90}
@@ -214,7 +213,7 @@ export function DashboardPage() {
           value={kpis.available_beds}
           subtitle="Ready for immediate assignment"
           icon={<CheckCircle2 className="h-5 w-5" />}
-          accentClass="bg-[#ECFDF5] text-[#047857]"
+          accentClass="bg-[#F4FBF7] text-[#14532D]"
         />
         <KpiCard
           delayMs={135}
@@ -222,7 +221,7 @@ export function DashboardPage() {
           value={kpis.beds_under_cleaning}
           subtitle="Awaiting or in sanitization"
           icon={<Droplets className="h-5 w-5" />}
-          accentClass="bg-[#FFF7ED] text-[#C2410C]"
+          accentClass="bg-[#FFF7ED] text-[#9A3412]"
         />
         <KpiCard
           delayMs={180}
@@ -230,7 +229,7 @@ export function DashboardPage() {
           value={kpis.beds_under_maintenance}
           subtitle="Biomedical / engineering hold"
           icon={<Wrench className="h-5 w-5" />}
-          accentClass="bg-[#FFF1F2] text-[#BE123C]"
+          accentClass="bg-[#FEF2F2] text-[#991B1B]"
         />
         <KpiCard
           delayMs={225}
@@ -238,7 +237,7 @@ export function DashboardPage() {
           value={kpis.expected_discharges_today}
           subtitle="AI-estimated within 24h"
           icon={<Clock className="h-5 w-5" />}
-          accentClass="bg-[#FFFBEB] text-[#B45309]"
+          accentClass="bg-[#F4F4F5] text-[#111111]"
         />
         <KpiCard
           delayMs={270}
@@ -246,7 +245,7 @@ export function DashboardPage() {
           value={kpis.predicted_bed_availability_24h}
           subtitle="Projected open capacity (24h)"
           icon={<TrendingUp className="h-5 w-5" />}
-          accentClass="bg-[#ECFEFF] text-[#0891B2]"
+          accentClass="bg-[#F4F4F5] text-[#111111]"
         />
         <KpiCard
           delayMs={315}
@@ -256,64 +255,64 @@ export function DashboardPage() {
           icon={<Activity className="h-5 w-5" />}
           accentClass={
             kpis.occupancy_percentage >= 85
-              ? 'bg-[#FFF1F2] text-[#BE123C]'
-              : 'bg-[#EEF2FF] text-[#4F46E5]'
+              ? 'bg-[#FEF2F2] text-[#991B1B]'
+              : 'bg-[#111111] text-white'
           }
         />
       </div>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card style={{ animationDelay: '180ms' }} className="p-5">
-          <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+          <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
             Department-Wise Bed Occupancy
           </h3>
-          <p className="text-xs text-[#64748B]">Occupied, available, and cleaning beds across units</p>
+          <p className="text-xs text-[#71717A]">Occupied, available, and cleaning beds across units</p>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.department_occupancy}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="department_name" tick={{ fontSize: 11, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                <XAxis dataKey="department_name" tick={{ fontSize: 11, fill: '#71717A' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
-                <Bar dataKey="occupied" name="Occupied" stackId="a" fill="#4F46E5" />
-                <Bar dataKey="cleaning" name="Cleaning" stackId="a" fill="#F97316" />
-                <Bar dataKey="available" name="Available" stackId="a" fill="#10B981" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="occupied" name="Occupied" stackId="a" fill="#18181B" />
+                <Bar dataKey="cleaning" name="Cleaning" stackId="a" fill="#A1A1AA" />
+                <Bar dataKey="available" name="Available" stackId="a" fill="#16A34A" radius={[6, 6, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </Card>
 
         <Card style={{ animationDelay: '240ms' }} className="p-5">
-          <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+          <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
             Expected Bed Availability (Next 24 Hours)
           </h3>
-          <p className="text-xs text-[#64748B]">
+          <p className="text-xs text-[#71717A]">
             Cumulative projected bed readiness accounting for discharge + sanitization time
           </p>
           <div className="mt-4 h-72">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={data.availability_next_24h}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#71717A' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 12 }} />
                 <Area
                   type="monotone"
                   dataKey="projected_available"
                   name="Projected Available"
-                  stroke="#0891B2"
-                  fill="#0891B2"
-                  fillOpacity={0.16}
+                  stroke="#16A34A"
+                  fill="#16A34A"
+                  fillOpacity={0.14}
                 />
                 <Area
                   type="monotone"
                   dataKey="projected_occupied"
                   name="Projected Occupied"
-                  stroke="#4F46E5"
-                  fill="#4F46E5"
-                  fillOpacity={0.1}
+                  stroke="#18181B"
+                  fill="#18181B"
+                  fillOpacity={0.08}
                 />
               </AreaChart>
             </ResponsiveContainer>
@@ -324,10 +323,10 @@ export function DashboardPage() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card style={{ animationDelay: '280ms' }} className="p-5 xl:col-span-2">
           <div>
-            <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+            <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
               Predicted Discharge & Bed-Ready Timeline
             </h3>
-            <p className="text-xs text-[#64748B]">
+            <p className="text-xs text-[#71717A]">
               Upcoming turnovers sorted by earliest predicted discharge (not guaranteed)
             </p>
           </div>
@@ -337,7 +336,7 @@ export function DashboardPage() {
             ) : (
               <table className="w-full text-left text-xs">
                 <thead>
-                  <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+                  <tr className="border-b border-black/[0.06] text-[#71717A]">
                     <th className="py-2 pr-3 font-semibold">Patient</th>
                     <th className="py-2 pr-3 font-semibold">Bed / Dept</th>
                     <th className="py-2 pr-3 font-semibold">Predicted Discharge</th>
@@ -345,24 +344,24 @@ export function DashboardPage() {
                     <th className="py-2 font-semibold">Bed Ready Est.</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#F1F5F9]">
+                <tbody className="divide-y divide-black/[0.05]">
                   {data.predicted_discharge_timeline.map((item) => (
                     <tr key={item.prediction_id}>
                       <td className="py-3 pr-3">
-                        <div className="font-semibold text-[#0F172A]">{item.patient_name}</div>
-                        <div className="text-[11px] text-[#64748B]">{item.mrn}</div>
+                        <div className="font-semibold text-[#111111]">{item.patient_name}</div>
+                        <div className="text-[11px] text-[#71717A]">{item.mrn}</div>
                       </td>
                       <td className="py-3 pr-3">
-                        <div className="font-mono font-semibold text-[#4F46E5]">{item.bed_code}</div>
-                        <div className="text-[11px] text-[#64748B]">{item.department_name}</div>
+                        <div className="font-mono font-semibold text-[#111111]">{item.bed_code}</div>
+                        <div className="text-[11px] text-[#71717A]">{item.department_name}</div>
                       </td>
-                      <td className="py-3 pr-3 tabular-nums text-[#334155]">
+                      <td className="py-3 pr-3 tabular-nums text-[#3F3F46]">
                         {formatDateTime(item.predicted_discharge_at)}
                       </td>
-                      <td className="py-3 pr-3 font-medium text-[#C2410C]">
+                      <td className="py-3 pr-3 font-medium text-[#52525B]">
                         {item.predicted_cleaning_minutes}m
                       </td>
-                      <td className="py-3 font-semibold tabular-nums text-[#0891B2]">
+                      <td className="py-3 font-semibold tabular-nums text-[#111111]">
                         {formatDateTime(item.predicted_bed_ready_at)}
                       </td>
                     </tr>
@@ -374,20 +373,20 @@ export function DashboardPage() {
         </Card>
 
         <Card style={{ animationDelay: '320ms' }} className="p-5">
-          <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+          <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
             Weekly Bed Turnover Trend
           </h3>
-          <p className="text-xs text-[#64748B]">7-day admissions vs completed discharges</p>
+          <p className="text-xs text-[#71717A]">7-day admissions vs completed discharges</p>
           <div className="mt-4 h-60">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={data.weekly_turnover_trends}>
-                <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" />
-                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#64748B' }} />
-                <YAxis tick={{ fontSize: 11, fill: '#64748B' }} />
+                <CartesianGrid strokeDasharray="3 3" stroke="#E4E4E7" />
+                <XAxis dataKey="day" tick={{ fontSize: 10, fill: '#71717A' }} />
+                <YAxis tick={{ fontSize: 11, fill: '#71717A' }} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
-                <Bar dataKey="admissions" name="Admissions" fill="#4F46E5" radius={[5, 5, 0, 0]} />
-                <Bar dataKey="discharges" name="Discharges" fill="#0891B2" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="admissions" name="Admissions" fill="#18181B" radius={[5, 5, 0, 0]} />
+                <Bar dataKey="discharges" name="Discharges" fill="#A1A1AA" radius={[5, 5, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -396,24 +395,24 @@ export function DashboardPage() {
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
         <Card style={{ animationDelay: '360ms' }} className="p-5">
-          <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+          <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
             Beds Requiring Immediate Attention
           </h3>
           <div className="mt-3 space-y-2">
             {data.beds_requiring_attention.length === 0 ? (
-              <p className="text-xs text-[#64748B]">No urgent cleaning or maintenance holds right now.</p>
+              <p className="text-xs text-[#71717A]">No urgent cleaning or maintenance holds right now.</p>
             ) : (
               data.beds_requiring_attention.map((b) => (
                 <div
                   key={`${b.bed_id}-${b.issue}`}
-                  className="flex items-center justify-between rounded-2xl bg-[#F7F8FC] px-4 py-3 text-xs"
+                  className="flex items-center justify-between rounded-2xl bg-[#F5F5F7] px-4 py-3 text-xs"
                 >
                   <div>
-                    <span className="font-mono font-semibold text-[#0F172A]">
+                    <span className="font-mono font-semibold text-[#111111]">
                       {b.bed_code}
                     </span>{' '}
-                    <span className="text-[#64748B]">({b.department_name})</span>
-                    <div className="mt-0.5 text-[#475569]">{b.issue}</div>
+                    <span className="text-[#71717A]">({b.department_name})</span>
+                    <div className="mt-0.5 text-[#52525B]">{b.issue}</div>
                   </div>
                   <Badge className={getPriorityBadge(b.priority === 'High' ? 'Emergency' : 'Standard')}>
                     {b.status}
@@ -425,28 +424,28 @@ export function DashboardPage() {
         </Card>
 
         <Card style={{ animationDelay: '400ms' }} className="p-5">
-          <h3 className="text-sm font-semibold tracking-tight text-[#0F172A]">
+          <h3 className="text-sm font-semibold tracking-tight text-[#111111]">
             Upcoming Admissions Queue
           </h3>
           <div className="mt-3 space-y-2">
             {data.upcoming_admissions.length === 0 ? (
-              <p className="text-xs text-[#64748B]">No patients currently waiting for bed placement.</p>
+              <p className="text-xs text-[#71717A]">No patients currently waiting for bed placement.</p>
             ) : (
               data.upcoming_admissions.map((req) => (
                 <div
                   key={req.request_id}
-                  className="flex items-center justify-between rounded-2xl bg-[#F7F8FC] px-4 py-3 text-xs"
+                  className="flex items-center justify-between rounded-2xl bg-[#F5F5F7] px-4 py-3 text-xs"
                 >
                   <div>
-                    <div className="font-semibold text-[#0F172A]">{req.patient_name}</div>
-                    <div className="mt-0.5 text-[#64748B]">
+                    <div className="font-semibold text-[#111111]">{req.patient_name}</div>
+                    <div className="mt-0.5 text-[#71717A]">
                       {req.department_name} - {req.preferred_bed_category} bed
                     </div>
                   </div>
                   <div className="text-right">
                     <Badge className={getPriorityBadge(req.priority)}>{req.priority}</Badge>
                     {req.estimated_wait_minutes !== null && (
-                      <div className="mt-1 text-[11px] tabular-nums text-[#64748B]">
+                      <div className="mt-1 text-[11px] tabular-nums text-[#71717A]">
                         Est. wait: {req.estimated_wait_minutes}m
                       </div>
                     )}

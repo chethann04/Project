@@ -3,14 +3,13 @@
 @layer base {
   :root {
     color-scheme: light;
-    --surface-canvas: #F7F8FC;
+    --surface-canvas: #F5F5F7;
     --surface-card: #FFFFFF;
-    --surface-subtle: #EFF2F9;
-    --ink-primary: #0F172A;
-    --ink-secondary: #475569;
-    --ink-muted: #64748B;
-    --accent-primary: #4F46E5;
-    --accent-secondary: #0891B2;
+    --surface-subtle: #F4F4F5;
+    --ink-primary: #111111;
+    --ink-secondary: #52525B;
+    --ink-muted: #71717A;
+    --accent-primary: #111111;
   }
 
   body {
@@ -121,6 +120,6 @@
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(79, 70, 229, 0.16);
+  background: rgba(17, 17, 17, 0.16);
   border-radius: 9999px;
 }

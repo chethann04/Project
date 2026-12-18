@@ -140,20 +140,20 @@ export function BedsPage() {
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-1 flex-wrap items-center gap-2.5">
             <div className="relative min-w-52 flex-1 sm:max-w-xs">
-              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#94A3B8]" />
+              <Search className="absolute left-3.5 top-2.5 h-4 w-4 text-[#A1A1AA]" />
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search bed code (e.g. CARD-A)..."
-                className="w-full rounded-full bg-[#F7F8FC] py-2 pl-9 pr-4 text-sm text-[#0F172A] focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20"
+                className="w-full rounded-full bg-[#F5F5F7] py-2 pl-9 pr-4 text-sm text-[#111111] focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/15"
               />
             </div>
 
             <select
               value={deptFilter}
               onChange={(e) => setDeptFilter(e.target.value)}
-              className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A] focus:outline-none"
+              className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111] focus:outline-none"
             >
               <option value="">All Departments</option>
               {departments.map((d) => (
@@ -166,7 +166,7 @@ export function BedsPage() {
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
-              className="rounded-full bg-[#F7F8FC] px-3.5 py-2 text-xs font-semibold text-[#0F172A] focus:outline-none"
+              className="rounded-full bg-[#F5F5F7] px-3.5 py-2 text-xs font-semibold text-[#111111] focus:outline-none"
             >
               <option value="">All Statuses</option>
               {BED_STATUSES.map((st) => (
@@ -178,11 +178,11 @@ export function BedsPage() {
           </div>
 
           <div className="flex items-center gap-2.5">
-            <div className="inline-flex rounded-full bg-[#EFF2F9] p-1">
+            <div className="inline-flex rounded-full bg-[#F4F4F5] p-1">
               <button
                 onClick={() => setViewMode('grid')}
                 className={`rounded-full px-3 py-1 transition-all ${
-                  viewMode === 'grid' ? 'bg-white text-[#4F46E5] shadow-xs' : 'text-[#64748B]'
+                  viewMode === 'grid' ? 'bg-white text-[#111111] shadow-xs' : 'text-[#71717A]'
                 }`}
                 title="Grid layout"
               >
@@ -191,7 +191,7 @@ export function BedsPage() {
               <button
                 onClick={() => setViewMode('table')}
                 className={`rounded-full px-3 py-1 transition-all ${
-                  viewMode === 'table' ? 'bg-white text-[#4F46E5] shadow-xs' : 'text-[#64748B]'
+                  viewMode === 'table' ? 'bg-white text-[#111111] shadow-xs' : 'text-[#71717A]'
                 }`}
                 title="Table layout"
               >
@@ -207,12 +207,12 @@ export function BedsPage() {
           </div>
         </div>
 
-        <div className="mt-3.5 flex flex-wrap gap-3 border-t border-[#E2E8F0]/70 pt-3">
+        <div className="mt-3.5 flex flex-wrap gap-3 border-t border-black/[0.06] pt-3">
           {['Available', 'Occupied', 'Discharge Pending', 'Awaiting Cleaning', 'Under Maintenance', 'Reserved'].map((st) => {
             const s = getBedStatusStyle(st)
             return (
-              <span key={st} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#64748B]">
-                <span className={`h-2 w-2 rounded-full ${s.dot}`} />
+              <span key={st} className="inline-flex items-center gap-1.5 text-[11px] font-medium text-[#71717A]">
+                <span className={`h-2 w-2 rounded-full ${st === 'Occupied' ? 'bg-[#111111]' : s.dot}`} />
                 {st}
               </span>
             )
@@ -221,9 +221,9 @@ export function BedsPage() {
       </Card>
 
       {isLoading ? (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
-          {Array.from({ length: 10 }).map((_, i) => (
-            <Skeleton key={i} className="h-32" />
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {Array.from({ length: 8 }).map((_, i) => (
+            <Skeleton key={i} className="h-36" />
           ))}
         </div>
       ) : error ? (
@@ -231,7 +231,7 @@ export function BedsPage() {
       ) : beds.length === 0 ? (
         <EmptyState title="No matching beds" description="Try clearing department or status filters." />
       ) : viewMode === 'grid' ? (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
           {beds.map((b, idx) => (
             <BedStatusCard
               key={b.id}
@@ -245,7 +245,7 @@ export function BedsPage() {
         <Card className="overflow-x-auto p-4">
           <table className="w-full text-left text-xs">
             <thead>
-              <tr className="border-b border-[#E2E8F0] text-[#64748B]">
+              <tr className="border-b border-black/[0.06] text-[#71717A]">
                 <th className="py-2.5 pr-3">Bed Code</th>
                 <th className="py-2.5 pr-3">Department / Ward</th>
                 <th className="py-2.5 pr-3">Category</th>
@@ -254,17 +254,17 @@ export function BedsPage() {
                 <th className="py-2.5">Predicted Ready</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
+            <tbody className="divide-y divide-black/[0.05]">
               {beds.map((b) => {
                 const style = getBedStatusStyle(b.status)
                 return (
                   <tr
                     key={b.id}
                     onClick={() => setSelectedBed(b)}
-                    className="cursor-pointer hover:bg-[#F7F8FC]"
+                    className="cursor-pointer hover:bg-[#F5F5F7]"
                   >
-                    <td className="py-3 pr-3 font-mono font-semibold text-[#0F172A]">{b.bed_code}</td>
-                    <td className="py-3 pr-3 text-[#475569]">
+                    <td className="py-3 pr-3 font-mono font-semibold text-[#111111]">{b.bed_code}</td>
+                    <td className="py-3 pr-3 text-[#52525B]">
                       {b.department_name} - {b.ward_name} (Rm {b.room_number})
                     </td>
                     <td className="py-3 pr-3">{b.bed_category}</td>
@@ -272,7 +272,7 @@ export function BedsPage() {
                       <Badge className={style.badge}>{b.status}</Badge>
                     </td>
                     <td className="py-3 pr-3 font-medium">{b.current_patient_name || '-'}</td>
-                    <td className="py-3 tabular-nums text-[#0891B2]">
+                    <td className="py-3 tabular-nums text-[#52525B]">
                       {formatDateTime(b.predicted_bed_ready_at)}
                     </td>
                   </tr>
@@ -294,33 +294,33 @@ export function BedsPage() {
         {selectedBed && (
           <div className="space-y-4">
             <Card className="grid grid-cols-2 gap-3 p-4 text-xs">
-              <div className="rounded-2xl bg-[#F7F8FC] p-3">
-                <span className="text-[11px] font-medium text-[#64748B]">Current Status</span>
+              <div className="rounded-2xl bg-[#F5F5F7] p-3">
+                <span className="text-[11px] font-medium text-[#71717A]">Current Status</span>
                 <div className="mt-1">
                   <Badge className={getBedStatusStyle(selectedBed.status).badge}>{selectedBed.status}</Badge>
                 </div>
               </div>
-              <div className="rounded-2xl bg-[#F7F8FC] p-3">
-                <span className="text-[11px] font-medium text-[#64748B]">Category</span>
-                <div className="mt-1 font-semibold text-[#0F172A]">{selectedBed.bed_category}</div>
+              <div className="rounded-2xl bg-[#F5F5F7] p-3">
+                <span className="text-[11px] font-medium text-[#71717A]">Category</span>
+                <div className="mt-1 font-semibold text-[#111111]">{selectedBed.bed_category}</div>
               </div>
-              <div className="rounded-2xl bg-[#F7F8FC] p-3">
-                <span className="text-[11px] font-medium text-[#64748B]">Cleaning Status</span>
-                <div className="mt-1 font-semibold text-[#0F172A]">{selectedBed.cleaning_status}</div>
+              <div className="rounded-2xl bg-[#F5F5F7] p-3">
+                <span className="text-[11px] font-medium text-[#71717A]">Cleaning Status</span>
+                <div className="mt-1 font-semibold text-[#111111]">{selectedBed.cleaning_status}</div>
               </div>
-              <div className="rounded-2xl bg-[#F7F8FC] p-3">
-                <span className="text-[11px] font-medium text-[#64748B]">Maintenance</span>
-                <div className="mt-1 font-semibold text-[#0F172A]">{selectedBed.maintenance_status}</div>
+              <div className="rounded-2xl bg-[#F5F5F7] p-3">
+                <span className="text-[11px] font-medium text-[#71717A]">Maintenance</span>
+                <div className="mt-1 font-semibold text-[#111111]">{selectedBed.maintenance_status}</div>
               </div>
             </Card>
 
             {selectedBed.current_patient_name && (
-              <Card className="bg-[#EEF2FF] p-4 text-xs ring-1 ring-[#C7D2FE]">
-                <div className="font-semibold text-[#3730A3]">
+              <Card className="bg-[#111111] p-4 text-xs text-white">
+                <div className="font-semibold">
                   Assigned Patient: {selectedBed.current_patient_name}
                 </div>
                 {selectedBed.predicted_discharge_at && (
-                  <div className="mt-1 text-[#334155]">
+                  <div className="mt-1 text-zinc-300">
                     Predicted Discharge: {formatDateTime(selectedBed.predicted_discharge_at)} | Ready Est:{' '}
                     {formatDateTime(selectedBed.predicted_bed_ready_at)}
                   </div>
@@ -330,7 +330,7 @@ export function BedsPage() {
 
             {hasPermission('beds:status_change') && (
               <Card className="space-y-2.5 p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
                   Change Operational Status
                 </p>
                 <div className="flex flex-wrap gap-2">
@@ -355,19 +355,19 @@ export function BedsPage() {
             )}
 
             <Card className="p-4">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">
+              <p className="text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">
                 Status Audit History
               </p>
-              <div className="mt-2.5 divide-y divide-[#F1F5F9]">
+              <div className="mt-2.5 divide-y divide-black/[0.05]">
                 {bedHistory.map((h) => (
                   <div key={h.id} className="py-2.5 text-xs">
                     <div className="flex items-center justify-between font-medium">
                       <span>
-                        {h.previous_status || 'Init'} to <strong className="text-[#4F46E5]">{h.new_status}</strong>
+                        {h.previous_status || 'Init'} to <strong className="text-[#111111]">{h.new_status}</strong>
                       </span>
-                      <span className="text-[11px] tabular-nums text-[#64748B]">{formatDateTime(h.changed_at)}</span>
+                      <span className="text-[11px] tabular-nums text-[#71717A]">{formatDateTime(h.changed_at)}</span>
                     </div>
-                    {h.reason && <p className="mt-0.5 text-[11px] text-[#64748B]">{h.reason}</p>}
+                    {h.reason && <p className="mt-0.5 text-[11px] text-[#71717A]">{h.reason}</p>}
                   </div>
                 ))}
               </div>
@@ -391,18 +391,18 @@ export function BedsPage() {
           className="space-y-4 text-sm"
         >
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Bed Code</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Bed Code</label>
             <input
               required
               value={newBedCode}
               onChange={(e) => setNewBedCode(e.target.value)}
               placeholder="e.g. CARD-A-C103-B1"
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#4F46E5]/20"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5 focus:bg-white focus:outline-none focus:ring-2 focus:ring-black/15"
             />
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Department</label>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Department</label>
               <select
                 required
                 value={newBedDept}
@@ -411,7 +411,7 @@ export function BedsPage() {
                   setNewBedWard('')
                   setNewBedRoom('')
                 }}
-                className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+                className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
               >
                 <option value="">Select department</option>
                 {departments.map((d) => (
@@ -422,7 +422,7 @@ export function BedsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Ward</label>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Ward</label>
               <select
                 required
                 value={newBedWard}
@@ -430,7 +430,7 @@ export function BedsPage() {
                   setNewBedWard(e.target.value)
                   setNewBedRoom('')
                 }}
-                className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+                className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
               >
                 <option value="">Select ward</option>
                 {wards.map((w) => (
@@ -443,12 +443,12 @@ export function BedsPage() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Room</label>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Room</label>
               <select
                 required
                 value={newBedRoom}
                 onChange={(e) => setNewBedRoom(e.target.value)}
-                className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+                className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
               >
                 <option value="">Select room</option>
                 {rooms.map((r) => (
@@ -459,11 +459,11 @@ export function BedsPage() {
               </select>
             </div>
             <div>
-              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Category</label>
+              <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Category</label>
               <select
                 value={newBedCat}
                 onChange={(e) => setNewBedCat(e.target.value)}
-                className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+                className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
               >
                 <option value="Standard">Standard</option>
                 <option value="Telemetry">Telemetry</option>
@@ -499,21 +499,21 @@ export function BedsPage() {
           className="space-y-4 text-sm"
         >
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Issue Type</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Issue Type</label>
             <input
               required
               value={maintIssue}
               onChange={(e) => setMaintIssue(e.target.value)}
               placeholder="e.g. Oxygen Valve Leak / Bed Frame Motor"
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
             />
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Severity</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Severity</label>
             <select
               value={maintSeverity}
               onChange={(e) => setMaintSeverity(e.target.value)}
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
             >
               <option value="Low">Low</option>
               <option value="Medium">Medium</option>
@@ -521,13 +521,13 @@ export function BedsPage() {
             </select>
           </div>
           <div>
-            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#64748B]">Description</label>
+            <label className="block text-[11px] font-semibold uppercase tracking-wider text-[#71717A]">Description</label>
             <textarea
               required
               rows={3}
               value={maintDesc}
               onChange={(e) => setMaintDesc(e.target.value)}
-              className="mt-1 w-full rounded-2xl bg-[#F7F8FC] px-3.5 py-2.5"
+              className="mt-1 w-full rounded-2xl bg-[#F5F5F7] px-3.5 py-2.5"
             />
           </div>
           <div className="flex justify-end gap-2">
